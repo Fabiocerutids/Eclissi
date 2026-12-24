@@ -10,11 +10,13 @@
   --ink:#f4f2ff;--dim:#a8a5cc;--line:rgba(255,255,255,.14);
   --sun1:#ffe27a;--sun2:#ffa41c;--sun3:#ff5a2a;--sunGlow:255,176,46;
   --moon1:#9be8ff;--moon2:#6c8dff;--moon3:#a05cff;--moonGlow:118,150,255;
+  --com1:#b6ffd8;--com2:#2fe6a0;--com3:#0aa37a;--comGlow:60,230,160;
   --hole:#ff3df0;
   --t1:var(--sun1);--t2:var(--sun2);--t3:var(--sun3);--tg:var(--sunGlow);
   --font:"Bahnschrift","DIN Alternate","Avenir Next Condensed","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
 }
 body[data-turn="b"]{--t1:var(--moon1);--t2:var(--moon2);--t3:var(--moon3);--tg:var(--moonGlow)}
+body[data-turn="c"]{--t1:var(--com1);--t2:var(--com2);--t3:var(--com3);--tg:var(--comGlow)}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -72,18 +74,20 @@ body[data-screen="home"] #home{display:block}
 .actions{display:flex;flex-direction:column;gap:12px}
 .series{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .series b{font-size:26px;font-variant-numeric:tabular-nums}
-.series b.a,b.a{color:var(--sun1)}.series b.b,b.b{color:var(--moon1)}
+.series b.a,b.a{color:var(--sun1)}.series b.b,b.b{color:var(--moon1)}.series b.c,b.c{color:var(--com1)}
 .hint{font-size:12px;color:var(--dim);text-align:center;letter-spacing:.06em}
 .panel{border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(60,54,130,.38),rgba(14,12,40,.66));padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .panel h3{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:14px 0 8px}
 .panel h3:first-child{margin-top:0}
-.chips{display:grid;gap:8px}
-.chip{font:inherit;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:2px;padding:9px 14px 9px 46px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);cursor:pointer;position:relative;transition:.2s}
-.chip::before{content:"";position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:6px;border:2px solid rgba(255,255,255,.35);transition:.2s}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chip{font:inherit;text-align:left;color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:7px 8px 7px 36px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);cursor:pointer;position:relative;transition:.2s}
+.chip::before{content:"";position:absolute;left:10px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:5px;border:2px solid rgba(255,255,255,.35);transition:.2s}
+.packtools{margin-top:8px;font-size:12px;color:var(--dim)}
 .chip:hover{border-color:rgba(255,255,255,.4)}
 .chip.on{border-color:rgba(255,200,90,.7);background:linear-gradient(120deg,rgba(255,170,40,.18),rgba(110,130,255,.2))}
 .chip.on::before{background:linear-gradient(140deg,var(--sun1),var(--moon2));border-color:transparent;box-shadow:0 0 12px rgba(255,200,90,.8)}
-.chip b{letter-spacing:.08em}.chip small{color:var(--dim);font-size:12px}
+.chip b{font-size:13.5px;letter-spacing:.03em;line-height:1.15}.chip small{color:var(--dim);font-size:11.5px}
 .poolinfo{margin-top:8px;font-size:13px;color:var(--dim)}
 .warn{color:#ff9a9a!important}
 .custom{margin-top:10px;font-size:14px}.custom summary{cursor:pointer;color:var(--dim)}
@@ -105,11 +109,24 @@ body[data-screen="game"] #game{display:flex}
 .aura{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s;z-index:0}
 .aura.a{background:radial-gradient(70% 90% at 0% 0%,rgba(var(--sunGlow),.28),transparent 65%)}
 .aura.b{background:radial-gradient(70% 90% at 100% 0%,rgba(var(--moonGlow),.32),transparent 65%)}
-body[data-turn="a"] .aura.a,body[data-turn="b"] .aura.b{opacity:1}
+.aura.c{background:radial-gradient(70% 90% at 50% 0%,rgba(var(--comGlow),.28),transparent 65%)}
+body[data-turn="a"] .aura.a,body[data-turn="b"] .aura.b,body[data-turn="c"] .aura.c{opacity:1}
 .hud{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);gap:clamp(8px,1vw,16px);padding:clamp(8px,1.2vh,14px) clamp(10px,1.4vw,22px) 6px;align-items:stretch}
 .team{--g:var(--sunGlow);position:relative;display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding:clamp(6px,1vh,12px) clamp(10px,1.2vw,18px);border-radius:18px;border:1px solid rgba(var(--g),.4);
   background:linear-gradient(135deg,rgba(var(--g),.2),rgba(var(--g),.04) 70%);transition:box-shadow .4s,opacity .4s;opacity:.6;overflow:hidden;min-width:0}
 .team.b{--g:var(--moonGlow);flex-direction:row-reverse;text-align:right}
+.team.c{--g:var(--comGlow)}
+.team.outed{opacity:.28!important;filter:grayscale(.9);box-shadow:none!important}
+.hud.three{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.45fr)}
+.hud.three .center{order:4}
+.hud.three .team.b{flex-direction:row;text-align:left}
+.hud.three .team.b .pips{justify-content:flex-start}
+.hud.three .tico{width:clamp(24px,3vw,44px);height:clamp(24px,3vw,44px)}
+.hud.three .tname{font-size:clamp(13px,1.5vw,22px);letter-spacing:.1em}
+.hud.three .count{font-size:clamp(30px,4vw,62px)}
+.hud.three .turnbig{font-size:clamp(17px,2.2vw,34px)}
+.turnline{flex-wrap:wrap;row-gap:4px}
+.chalpill{font:inherit;font-size:1em;font-weight:800;letter-spacing:.05em;text-transform:none;color:#1a0d00;background:linear-gradient(100deg,var(--sun1),#fff);border:0;border-radius:99px;padding:.15em .9em;cursor:pointer}
 .team.active{opacity:1;box-shadow:0 0 0 2px rgba(var(--g),.95),0 0 44px rgba(var(--g),.55),inset 0 0 30px rgba(var(--g),.18)}
 .team.active::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 2.8s ease-in-out infinite}
 @keyframes sweep{60%,100%{transform:translateX(100%)}}
@@ -133,7 +150,7 @@ body[data-turn="a"] .aura.a,body[data-turn="b"] .aura.b{opacity:1}
 .wig{animation:wig .4s}
 @keyframes wig{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 
-.board{position:relative;z-index:2;flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(5px,1.1vmin,14px);padding:clamp(4px,.8vh,10px) clamp(10px,1.4vw,22px)}
+.board{position:relative;z-index:2;flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));grid-template-rows:repeat(var(--cols,5),minmax(0,1fr));gap:clamp(5px,1.1vmin,14px);padding:clamp(4px,.8vh,10px) clamp(10px,1.4vw,22px)}
 .board.quake{animation:quake 1.4s linear}
 .board.jolt{animation:jolt .35s}
 @keyframes quake{0%,100%{transform:none}8%{transform:translate(-7px,5px)}16%{transform:translate(8px,-6px)}24%{transform:translate(-9px,-4px)}32%{transform:translate(7px,7px)}40%{transform:translate(-6px,3px)}50%{transform:translate(6px,-5px)}60%{transform:translate(-5px,4px)}72%{transform:translate(4px,-3px)}86%{transform:translate(-2px,2px)}}
@@ -207,6 +224,11 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
 .r-a .back{background:radial-gradient(130% 130% at 28% 12%,#fff3b8 0,var(--sun1) 22%,var(--sun2) 58%,var(--sun3) 100%);box-shadow:inset 0 0 0 1px rgba(255,236,170,.9),0 0 26px rgba(var(--sunGlow),.6)}
 .r-a .glyph{color:#fffbe6;filter:drop-shadow(0 0 8px #fff)}
 .r-b .back{background:radial-gradient(130% 130% at 72% 12%,#d9f6ff 0,var(--moon1) 18%,var(--moon2) 55%,var(--moon3) 100%);box-shadow:inset 0 0 0 1px rgba(200,230,255,.9),0 0 26px rgba(var(--moonGlow),.6)}
+.r-c .back{background:radial-gradient(130% 130% at 50% 10%,#eafff4 0,var(--com1) 20%,var(--com2) 56%,var(--com3) 100%);box-shadow:inset 0 0 0 1px rgba(200,255,230,.9),0 0 26px rgba(var(--comGlow),.6)}
+.novab{position:absolute;top:6%;right:5%;width:18%;max-width:34px;aspect-ratio:1;color:#fff;filter:drop-shadow(0 0 6px #fff);display:none;z-index:2}
+.novab svg{display:block;width:100%;height:100%}
+.card.nova .novab{display:block;animation:spin 7s linear infinite}
+@supports (width:1cqw){.novab{width:min(24cqh,15cqw);height:min(24cqh,15cqw);max-width:none;aspect-ratio:auto}}
 .r-n .back{background:linear-gradient(160deg,#7b8098,#4a4e66 55%,#2f3247);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .r-n .glyph{color:#d6d9e8;opacity:.8;filter:none}
 .r-n .back .word{color:#d5d8e6}
@@ -217,7 +239,7 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
   -webkit-mask:radial-gradient(circle,transparent 0 30%,#000 34% 44%,transparent 69%);mask:radial-gradient(circle,transparent 0 30%,#000 34% 44%,transparent 69%);animation:spin 2.4s linear infinite}
 .card.ghost .back{filter:saturate(.5) brightness(.58);box-shadow:none}
 .ring{position:absolute;inset:0;border-radius:14px;border:3px solid #fff;pointer-events:none;animation:ring .8s ease-out forwards}
-.ring.ra{border-color:var(--sun1);box-shadow:0 0 30px var(--sun2)}.ring.rb{border-color:var(--moon1);box-shadow:0 0 30px var(--moon2)}.ring.rn{border-color:#aab0c4}.ring.rx{border-color:var(--hole);box-shadow:0 0 40px var(--hole)}
+.ring.ra{border-color:var(--sun1);box-shadow:0 0 30px var(--sun2)}.ring.rb{border-color:var(--moon1);box-shadow:0 0 30px var(--moon2)}.ring.rc{border-color:var(--com1);box-shadow:0 0 30px var(--com2)}.ring.rn{border-color:#aab0c4}.ring.rx{border-color:var(--hole);box-shadow:0 0 40px var(--hole)}
 @keyframes ring{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(2.1)}}
 
 .bar{position:relative;z-index:2;display:flex;align-items:center;gap:8px;padding:6px clamp(10px,1.4vw,22px) clamp(8px,1.2vh,14px);flex-wrap:wrap;font-size:clamp(11px,1.05vw,15px)}
@@ -235,6 +257,7 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
   background:linear-gradient(90deg,rgba(var(--b1),0),rgba(var(--b1),.94) 18%,rgba(var(--b1),.94) 82%,rgba(var(--b1),0));border-block:1px solid rgba(255,255,255,.25)}
 #banner[data-kind="a"]{--b1:122,52,0;--bt:var(--sun1)}
 #banner[data-kind="b"]{--b1:34,26,128;--bt:var(--moon1)}
+#banner[data-kind="c"]{--b1:0,70,52;--bt:var(--com1)}
 #banner[data-kind="n"]{--b1:48,52,72;--bt:#e9ebf5}
 #banner.show{display:block;animation:ban var(--dur,1700ms) cubic-bezier(.2,.8,.2,1) both}
 @keyframes ban{0%{opacity:0;clip-path:inset(0 100% 0 0)}14%{opacity:1;clip-path:inset(0 0 0 0)}82%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 100%)}}
@@ -273,12 +296,12 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
 .bigcode{font-size:clamp(30px,5vw,54px);font-weight:900;letter-spacing:.2em;text-align:center;margin:10px 0;color:var(--sun1)}
 .log{list-style:none;display:grid;gap:6px;margin-top:10px}
 .log li{display:grid;grid-template-columns:5em 1fr;gap:10px;align-items:center;padding:7px 12px;border-radius:12px;background:rgba(0,0,0,.28);border-left:4px solid var(--sun2)}
-.log li.b{border-left-color:var(--moon2)}
-.log .lt{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sun1)}.log li.b .lt{color:var(--moon1)}
+.log li.b{border-left-color:var(--moon2)}.log li.c{border-left-color:var(--com2)}
+.log .lt{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sun1)}.log li.b .lt{color:var(--moon1)}.log li.c .lt{color:var(--com1)}
 .log .lgs{display:flex;gap:5px;flex-wrap:wrap}
 .log .g{font-style:normal;font-size:.85em;padding:.05em .6em;border-radius:99px;background:#5b6079}
 .log .g.ok{background:linear-gradient(100deg,#2fbf71,#8ef0b4);color:#04200f;font-weight:700}
-.log .g.a{background:var(--sun2);color:#2a1000}.log .g.b{background:var(--moon2)}.log .g.x{background:#000;box-shadow:0 0 0 1.5px var(--hole);color:#ffb8fa}
+.log .g.a{background:var(--sun2);color:#2a1000}.log .g.b{background:var(--moon2)}.log .g.c{background:var(--com2);color:#00281c}.log .g.x{background:#000;box-shadow:0 0 0 1.5px var(--hole);color:#ffb8fa}
 .log .g.p{background:none;border:1px dashed rgba(255,255,255,.4);color:var(--dim)}
 
 #map{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.6vh,16px);padding:14px;background:rgba(3,2,12,.985);text-align:center}
@@ -287,8 +310,10 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
 #mapStart{font-size:clamp(13px,1.6vw,20px);letter-spacing:.06em}
 #mapTip{font-size:clamp(11px,1.2vw,15px);color:var(--dim);max-width:90vw}
 .mapframe{--sg:var(--sunGlow);position:relative;width:min(94vw,calc((100vh - 230px)*1.55));aspect-ratio:1.55;padding:clamp(8px,1.2vw,16px);border-radius:22px;border:2px solid rgba(var(--sg),.95);
-  box-shadow:0 0 50px rgba(var(--sg),.5),inset 0 0 30px rgba(var(--sg),.25);background:#0b0a1e;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(4px,.7vw,9px)}
+  box-shadow:0 0 50px rgba(var(--sg),.5),inset 0 0 30px rgba(var(--sg),.25);background:#0b0a1e;display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));grid-template-rows:repeat(var(--cols,5),minmax(0,1fr));gap:clamp(4px,.7vw,9px)}
 .mapframe[data-start="b"]{--sg:var(--moonGlow)}
+.mapframe[data-start="c"]{--sg:var(--comGlow)}
+.mapframe[data-cols="6"] .mcell{font-size:clamp(7px,1.1vw,15px)}
 @media (orientation:portrait){.mapframe{width:min(96vw,calc((100vh - 260px)*.85));aspect-ratio:.85}}
 .lamp{position:absolute;width:44px;height:8px;border-radius:8px;background:rgb(var(--sg));box-shadow:0 0 14px rgb(var(--sg))}
 .lamp.t{top:-5px;left:50%;margin-left:-22px}.lamp.bm{bottom:-5px;left:50%;margin-left:-22px}
@@ -296,6 +321,9 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
 .mcell{position:relative;border-radius:10px;display:grid;place-items:center;font-weight:800;text-transform:uppercase;font-size:clamp(8px,1.45vw,20px);letter-spacing:.03em;text-align:center;padding:2px;overflow:hidden;line-height:1.05;min-width:0;overflow-wrap:anywhere}
 .mcell.a{background:linear-gradient(140deg,var(--sun1),var(--sun2) 60%,var(--sun3));color:#3a1400}
 .mcell.b{background:linear-gradient(140deg,var(--moon1),var(--moon2) 55%,var(--moon3));color:#0b0838}
+.mcell.c{background:linear-gradient(140deg,var(--com1),var(--com2) 55%,var(--com3));color:#00281c}
+.mcell.nova{box-shadow:inset 0 0 0 3px #fff}
+.mcell .mn{position:absolute;bottom:3px;right:3px;width:22%;max-width:24px;height:auto;aspect-ratio:1}
 .mcell.n{background:#3d4157;color:#c9cddd}
 .mcell.x{background:#000;color:#ffb8fa;box-shadow:inset 0 0 0 2px var(--hole),0 0 18px var(--hole)}
 .mcell .mg{position:absolute;top:4px;left:4px;width:18%;max-width:20px;height:auto;aspect-ratio:1;opacity:.7}
@@ -304,10 +332,12 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
 #map[data-comp="1"] .mcell{cursor:pointer}
 .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:clamp(11px,1.2vw,15px);color:var(--dim)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
-.legend .a{background:var(--sun2)}.legend .b{background:var(--moon2)}.legend .n{background:#5b6079}.legend .x{background:#000;box-shadow:0 0 0 1.5px var(--hole)}
+.legend .lg{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;fill:#fff}
+.legend .a{background:var(--sun2)}.legend .b{background:var(--moon2)}.legend .c{background:var(--com2)}.legend .n{background:#5b6079}.legend .x{background:#000;box-shadow:0 0 0 1.5px var(--hole)}
 
 #end{--wg:var(--sunGlow);position:fixed;inset:0;z-index:85;display:none;place-items:center;text-align:center;padding:20px;background:radial-gradient(80% 70% at 50% 42%,rgba(var(--wg),.42),rgba(4,3,14,.94) 72%)}
 #end[data-team="b"]{--wg:var(--moonGlow)}
+#end[data-team="c"]{--wg:var(--comGlow)}
 #end.show{display:grid;animation:fade .5s both}
 .endico{width:clamp(80px,15vh,160px);height:clamp(80px,15vh,160px);color:rgb(var(--wg));filter:drop-shadow(0 0 30px rgb(var(--wg)));animation:float 3s ease-in-out infinite}
 #endTitle{font-size:clamp(38px,9vw,130px);font-weight:900;letter-spacing:.1em;line-height:1.05;background:linear-gradient(180deg,#fff 25%,rgb(var(--wg)));-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -322,6 +352,8 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="g-sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="21" fill="currentColor"/><path d="M50 7v13M50 80v13M7 50h13M80 50h13M19.6 19.6l9.2 9.2M71.2 71.2l9.2 9.2M19.6 80.4l9.2-9.2M71.2 28.8l9.2-9.2" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="g-moon" viewBox="0 0 100 100"><path d="M60 10A40 40 0 1 0 90 62A32 32 0 0 1 60 10Z" fill="currentColor"/></symbol>
+  <symbol id="g-comet" viewBox="0 0 100 100"><path d="M58 40 8 94 62 54Z" fill="currentColor" opacity=".55"/><path d="M50 30 14 78 56 46Z" fill="currentColor" opacity=".8"/><circle cx="66" cy="34" r="18" fill="currentColor"/></symbol>
+  <symbol id="g-nova" viewBox="0 0 100 100"><path d="M50 4 58 36 88 16 66 44 96 50 66 56 88 84 58 64 50 96 42 64 12 84 34 56 4 50 34 44 12 16 42 36Z" fill="currentColor"/></symbol>
   <symbol id="g-rock" viewBox="0 0 100 100"><path d="M28 18 56 10 82 26 90 54 74 82 44 90 16 70 10 40Z" fill="currentColor"/><circle cx="40" cy="42" r="8" fill="rgba(0,0,0,.28)"/><circle cx="64" cy="60" r="11" fill="rgba(0,0,0,.28)"/><circle cx="60" cy="30" r="5" fill="rgba(0,0,0,.28)"/></symbol>
   <symbol id="g-hole" viewBox="0 0 100 100"><circle cx="50" cy="50" r="17" fill="currentColor"/><ellipse cx="50" cy="50" rx="42" ry="14" fill="none" stroke="currentColor" stroke-width="7" transform="rotate(-20 50 50)"/></symbol>
 </defs></svg>
@@ -342,12 +374,14 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
         <button class="btn big" id="bResume" hidden>Riprendi partita</button>
         <button class="btn" id="bRules">Come si gioca</button>
         <button class="btn" id="bOracle">Sono un Oracolo (ho un codice)</button>
-        <div class="series"><span>Serie</span><b class="a" id="serA">0</b><span>–</span><b class="b" id="serB">0</b><button class="mini" id="serReset">azzera</button></div>
+        <div class="series"><span>Serie</span><b class="a" id="serA">0</b><span>–</span><b class="b" id="serB">0</b><span class="s3" hidden>–</span><b class="c s3" id="serC" hidden>0</b><button class="mini" id="serReset">azzera</button></div>
+        <p class="hint" id="tourInfo" hidden></p>
         <p class="hint">Tasti: F schermo intero · M audio · D parole su due lati</p>
       </div>
       <div class="panel">
         <h3>Mazzi di parole</h3>
         <div class="chips" id="packs"></div>
+        <p class="packtools"><button class="mini" id="packAll" type="button">attiva tutti</button> · <button class="mini" id="packOne" type="button">solo Classico</button></p>
         <p class="poolinfo" id="poolInfo"></p>
         <details class="custom"><summary>Parole personalizzate (facoltative)</summary>
           <textarea id="custom" rows="4" placeholder="Una parola per riga o separate da virgole: nomi di amici, luoghi di famiglia, tormentoni… Verranno mescolate al mazzo."></textarea>
@@ -357,7 +391,18 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
           <input id="webUrl" class="urlin" type="url" inputmode="url" placeholder="https://…" autocomplete="off" spellcheck="false" aria-label="Indirizzo web del gioco">
           <p class="poolinfo" id="urlInfo"></p>
         </details>
-        <div class="row"><span>Chi inizia</span><div class="seg" data-key="start"><button data-v="0">A caso</button><button data-v="1">Sole</button><button data-v="2">Luna</button></div></div>
+        <h3>Varianti</h3>
+        <div class="row"><span>Squadre</span><div class="seg" data-key="teams"><button data-v="2">Due</button><button data-v="3">Tre, con la Cometa</button></div></div>
+        <div class="row"><span>Tavolo</span><div class="seg" data-key="size"><button data-v="1">Lampo 4×4</button><button data-v="0">Classico 5×5</button><button data-v="2">Grande 6×6</button></div></div>
+        <div class="row"><span>Buchi Neri</span><div class="seg" data-key="holes"><button data-v="1">Uno</button><button data-v="3">Tre · Brivido</button></div></div>
+        <label class="tog"><span>Supernova<small>Una stella per squadra regala un turno in più a chi trova la propria</small></span><input type="checkbox" data-key="nova"></label>
+        <label class="tog"><span>Sfide dell'Oracolo<small>A ogni turno lo schermo detta una regola per l'indizio</small></span><input type="checkbox" data-key="chal"></label>
+        <label class="tog"><span>Mazzo conteso<small>Ogni squadra sceglie un mazzo: il tavolo prende parti uguali da ciascuno, senza parole personalizzate</small></span><input type="checkbox" data-key="split"></label>
+        <div class="row"><span>Torneo</span><div class="seg" data-key="tour"><button data-v="0">No</button><button data-v="2">Primo a 2</button><button data-v="3">Primo a 3</button></div></div>
+        <div class="row"><span>Stelle in meno</span><div class="seg" data-key="hamt"><button data-v="0">No</button><button data-v="1">Una</button><button data-v="2">Due</button></div></div>
+        <div class="row" id="hwhoRow"><span>A quale squadra</span><div class="seg" data-key="hwho"><button data-v="0">Chi è indietro</button><button data-v="1">Sole</button><button data-v="2">Luna</button><button data-v="3" class="only3">Cometa</button></div></div>
+        <h3>Partita</h3>
+        <div class="row"><span>Chi inizia</span><div class="seg" data-key="start"><button data-v="0">A caso</button><button data-v="1">Sole</button><button data-v="2">Luna</button><button data-v="3" class="only3">Cometa</button></div></div>
         <div class="row"><span>Timer</span><div class="seg" data-key="timer"><button data-v="0">No</button><button data-v="60">1:00</button><button data-v="90">1:30</button><button data-v="120">2:00</button><button data-v="180">3:00</button></div></div>
         <label class="tog"><span>Doppio tocco per confermare<small>Evita di svelare una parola per sbaglio</small></span><input type="checkbox" data-key="confirm"></label>
         <label class="tog"><span>Parole leggibili da entrambi i lati<small>Ogni carta mostra la parola anche capovolta, per chi siede di fronte</small></span><input type="checkbox" data-key="dual"></label>
@@ -369,7 +414,7 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
 
 <!-- ============ PARTITA ============ -->
 <section id="game" class="screen">
-  <div class="aura a"></div><div class="aura b"></div>
+  <div class="aura a"></div><div class="aura b"></div><div class="aura c"></div>
   <header class="hud">
     <div class="team a" id="teamA">
       <svg class="tico" viewBox="0 0 100 100"><use href="#g-sun"/></svg>
@@ -378,12 +423,17 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
     </div>
     <div class="center">
       <div class="turnbig" id="turnTxt"></div>
-      <div class="turnline"><span id="turnInfo"></span><span class="timer" id="timer" hidden></span></div>
+      <div class="turnline"><span id="turnInfo"></span><button class="chalpill" id="chal" type="button" title="Tocca per cambiare sfida" hidden></button><span class="timer" id="timer" hidden></span></div>
     </div>
     <div class="team b" id="teamB">
       <svg class="tico" viewBox="0 0 100 100"><use href="#g-moon"/></svg>
       <div class="tinfo"><span class="tname">Luna</span><span class="tsub">stelle da trovare</span><div class="pips" id="pipsB"></div></div>
       <b class="count" id="cntB">8</b>
+    </div>
+    <div class="team c" id="teamC" hidden>
+      <svg class="tico" viewBox="0 0 100 100"><use href="#g-comet"/></svg>
+      <div class="tinfo"><span class="tname">Cometa</span><span class="tsub">stelle da trovare</span><div class="pips" id="pipsC"></div></div>
+      <b class="count" id="cntC">6</b>
     </div>
   </header>
   <main class="board" id="board"></main>
@@ -407,7 +457,7 @@ body.dual .r-x .glyph{width:34%;margin-bottom:0}
   <h2>Mappa Celeste</h2>
   <p id="mapStart"></p>
   <div class="mapframe" id="mapGrid"></div>
-  <div class="legend"><span><i class="a"></i>Stelle del Sole</span><span><i class="b"></i>Stelle della Luna</span><span><i class="n"></i>Asteroidi (7)</span><span><i class="x"></i>Buco Nero (1)</span></div>
+  <div class="legend" id="mapLegend"></div>
   <p id="mapTip"></p>
   <button class="btn primary" id="mapClose">Nascondi la mappa</button>
 </div>
@@ -479,7 +529,33 @@ SFIDA DUELLO TRAPPOLA FUGA CACCIA FURTO PROVA VELENO ARMA BOMBA SCUDO CANNONE MI
 CORSO ESPRESSO FILA MIGLIO PIANTA ROMBO VOLTA BANCO BARRA BOA CAMERA CAPITALE CASSA COLONNA FOGLIO GOLFO TAVOLA MANICA MOSTRA ORDINE
 PIEGA POSTA PRESA SCHEDA SEGNO TAGLIO TIRO TOCCO TONO TURNO VISTA VOCE CANALE CELLA CLASSE CONTO CORRENTE CUPOLA FUSO GETTONE
 GRADO IMPRONTA INDICE LISTA MODELLO NODO OPERAZIONE PISTA POLO REGISTRO SCATTO SCOSSA SPIRITO STAMPA TELA TRAMA VAPORE BOLLA CALAMITA CAMPANA
-CIMA CRESTA FONDO`)},
+CIMA CRESTA FONDO
+GALASSIA METEORA MAREA DUNA FORESTA STAGNO RUSCELLO BRINA RUGIADA GRANDINE TUONO URAGANO TERREMOTO VALANGA LAVA CRATERE ORIZZONTE CESPUGLIO MUSCHIO PETALO
+FRIGORIFERO LAVATRICE RUBINETTO LAVANDINO DOCCIA VASCA ASCIUGAMANO LENZUOLO MATERASSO COMODINO SCAFFALE CASSETTO MENSOLA LAMPADINA INTERRUTTORE TERMOSIFONE VENTILATORE STUFA CITOFONO ZERBINO
+RINGHIERA TEGOLA MATTONE CEMENTO TRAVE PARETE PAVIMENTO SOFFITTO CORRIDOIO SGABELLO POLTRONA AMACA CARRELLO BIDONE IMBUTO TOVAGLIA VASSOIO BROCCA TAZZA TEIERA
+ACCENDINO FIAMMIFERO CENERE FUMO BRACE FIAMMA SCINTILLA TORCIA LANTERNA NASTRO SPAGO ELASTICO SPILLA CERNIERA FIBBIA LACCIO STIVALE SANDALO PANTOFOLA CALZA
+GONNA PANTALONI GIACCA CAPPOTTO MAGLIONE PIGIAMA GREMBIULE DIVISA VELO MANTELLO PARRUCCA VENTAGLIO BASTONE PORTAFOGLIO AGENDA CALENDARIO DIARIO DIZIONARIO RIGHELLO COMPASSO
+LAVAGNA GESSO CATTEDRA ASTUCCIO TIMBRO FIRMA SIGILLO PACCO FIOCCO ETICHETTA ADESIVO POSTER CARTELLO INSEGNA VETRINA MANICHINO SCONTRINO CASSAFORTE SALVADANAIO TELECOMANDO
+OFFICINA CANTIERE CONDOMINIO ASCENSORE GARAGE PARCHEGGIO MARCIAPIEDE ROTONDA VICOLO QUARTIERE PERIFERIA CAMPAGNA VIGNA ORTO SERRA STALLA FIENILE POLLAIO RECINTO CANCELLO
+SIEPE SENTIERO RIFUGIO BAITA ACQUARIO DISCOTECA LUNA_PARK TERME MOLO DIGA ACQUEDOTTO FOGNA DISCARICA LAVANDERIA MACELLERIA PANETTERIA CARTOLERIA FERRAMENTA MUNICIPIO QUESTURA
+AMBASCIATA UNIVERSITÀ ASILO COLLEGIO MONASTERO CATTEDRALE CAPPELLA SANTUARIO
+NONNO PAPÀ FRATELLO SORELLA ZIO CUGINO SUOCERA FIDANZATA AMICO NEMICO RIVALE VEDOVA ORFANO NEONATO ANZIANO CLIENTE COMMESSA CASSIERA IDRAULICO ELETTRICISTA
+MURATORE MECCANICO INGEGNERE ARCHITETTO PROFESSORE PRESIDE BIDELLO INFERMIERA FARMACISTA VETERINARIO PSICOLOGO NOTAIO SINDACO MINISTRO PRESIDENTE AMBASCIATORE SCIENZIATO INVENTORE FILOSOFO PROFETA
+SACERDOTE SUORA VESCOVO PELLEGRINO EREMITA BOIA SCHIAVO MERCANTE BANCHIERE SEGRETARIA FATTORINO MINATORE BOSCAIOLO GIARDINIERE PANETTIERE MACELLAIO BARISTA BAGNINO ALLENATORE TIFOSO
+REGISTA COMICO ACROBATA GIOCOLIERE DOMATORE INDOVINO BANDITO OSTAGGIO TESTIMONE COMPLICE VITTIMA ASSASSINO GUARDIA SENTINELLA RECLUTA AMMIRAGLIO COLONNELLO SERGENTE
+GIOIA RABBIA NOIA INVIDIA GELOSIA CORAGGIO SPERANZA FEDE DUBBIO IDEA PENSIERO RICORDO DESIDERIO PROMESSA BUGIA VERITÀ SCHERZO RISATA PIANTO URLO
+SUSSURRO BACIO ABBRACCIO CAREZZA SCHIAFFO PUGNO SPINTA CADUTA INCIDENTE ERRORE COLPA PERDONO CASTIGO MULTA DEBITO PRESTITO STIPENDIO EREDITÀ RICCHEZZA POVERTÀ
+FAME SETE SONNO FEBBRE TOSSE FERITA CICATRICE CEROTTO BENDA CURA DIETA VIZIO VIRTÙ DESTINO RISCHIO PERICOLO ALLARME SOCCORSO CONSIGLIO DIVIETO
+PERMESSO SCUSA SALUTO ADDIO INCONTRO RITARDO ATTESA FRETTA PAUSA INIZIO FINE SCOPO PROGETTO LAVORO MESTIERE AFFARE CONTRATTO SCIOPERO RIVOLUZIONE ELEZIONE
+PARTITO GOVERNO STATO NAZIONE PATRIA ESERCITO BATTAGLIA ASSEDIO TREGUA ALLEANZA TRADIMENTO VENDETTA GIUSTIZIA CONDANNA PROCESSO MOVENTE ALIBI DELITTO RAPINA RISCATTO
+MATTINA SERA MEZZOGIORNO MINUTO SECONDO ATTIMO PASSATO FUTURO PRESENTE DOMANI ETERNITÀ EPOCA MESE DOMENICA AGOSTO
+CUBO SFERA CONO CILINDRO SPIRALE ANGOLO CURVA LATO DOPPIO MILLE MILIONE DOZZINA COPPIA PAIO SOMMA
+ROSSO BLU VERDE GIALLO NERO BIANCO GRIGIO ARANCIONE MARRONE
+BOTTA BUCA CAPPA CARICA CREDITO FIASCO FORMA GAMBO GRANA LIMA MANDARINO MARCIA MASSA MOSSA PARTE PESO PORTATA PUNTA RAZZA RETTA
+SALA SCARICO SERIE STECCA STILE TASTO TESSERA TRATTA VOLO ZOCCOLO SQUILLO FRANGIA BOCCIOLO BOLLO CAMBIO CANONE CAPRIOLA CARTONE COMPITO CONCERTO
+DISCO DITTA FASCIA FERMATA FIGURA FILTRO FONTE GOCCIA GRIGLIA IMPIANTO LANCIO LASTRA LISCA MANOVRA MODULO MONTE NOCCIOLO PACCHETTO PALO PARTENZA
+PATENTE PENDOLO PEZZO PIASTRA PILASTRO POSTO PRATICA PROFILO RACCOLTA REGOLA RICETTA RIGA RITMO ROTOLO SBARRA SCIA SCOPPIO SCORTA SEGNALE SOSTA
+SPONDA SPORTELLO STRISCIA SUOLA TACCO TAPPA TESTATA TIMPANO TRACCIA TUBO UNIFORME URNA VALVOLA VETTA VISIERA ZONA`)},
 {id:'italia',name:'Italia',desc:'città, cucina, arte e tradizioni',words:W(`
 ROMA MILANO NAPOLI VENEZIA FIRENZE TORINO GENOVA BOLOGNA PALERMO VERONA PISA SIENA BARI TRIESTE PERUGIA MATERA POMPEI CAPRI AMALFI PORTOFINO
 SANREMO RIMINI ASSISI LECCE CAGLIARI SICILIA SARDEGNA TOSCANA PUGLIA LIGURIA PIEMONTE VENETO LOMBARDIA UMBRIA CALABRIA ABRUZZO VESUVIO ETNA STROMBOLI DOLOMITI
@@ -489,7 +565,18 @@ PANETTONE PANDORO TORRONE CAPPUCCINO GRAPPA LIMONCELLO SPRITZ PROSECCO CHIANTI T
 GONDOLA VESPA CARNEVALE PALIO PULCINELLA ARLECCHINO PINOCCHIO DANTE LEONARDO GALILEO MICHELANGELO GARIBALDI CESARE NERONE VERDI PUCCINI VIVALDI PAGANINI RAFFAELLO CARAVAGGIO
 COLOMBO MEDICI GLADIATORE LEGIONE IMPERATORE SENATO LUPA TRICOLORE SCUDETTO AZZURRI TARANTELLA MANDOLINO FISARMONICA TOMBOLA BRISCOLA BOCCE GIRO BEFANA FERRAGOSTO SAGRA
 TRATTORIA OSTERIA PIZZERIA GELATERIA EDICOLA MOTORINO REPUBBLICA PAPA CARDINALE SANTO PATRONO FESTIVAL MODA TENORE SOPRANO DOGE ETRUSCO RINASCIMENTO AFFRESCO GIOCONDA
-INFERNO ROMEO GIULIETTA CARRARA MURANO MASSERIA PASSEGGIATA APERITIVO MAMMA DERBY`)},
+INFERNO ROMEO GIULIETTA CARRARA MURANO MASSERIA PASSEGGIATA APERITIVO MAMMA DERBY
+CATANIA MESSINA SIRACUSA TAORMINA AGRIGENTO TRAPANI SASSARI OLBIA ALGHERO SALERNO CASERTA SORRENTO POSITANO ISCHIA TARANTO OTRANTO TROPEA PESCARA ANCONA URBINO
+RAVENNA FERRARA MODENA PARMA MANTOVA CREMONA BERGAMO BRESCIA COMO PAVIA MONZA ASTI AOSTA TRENTO BOLZANO CORTINA UDINE PADOVA VICENZA TREVISO
+LUCCA AREZZO LIVORNO VIAREGGIO ELBA ORVIETO SPOLETO TIVOLI OSTIA LAZIO MARCHE MOLISE CAMPANIA FRIULI TRENTINO ROMAGNA MAREMMA SALENTO LANGHE BRIANZA
+CERVINO MONVISO STELVIO BRENNERO MARMOLADA GARGANO IONIO PIAVE ADIGE TICINO
+AMATRICIANA PARMIGIANA COTOLETTA PORCHETTA BRESAOLA SPECK PANCETTA GUANCIALE BURRATA RICOTTA PECORINO PROVOLONE TALEGGIO FONTINA MASCARPONE CAPRESE MINESTRONE AGNOLOTTI ORECCHIETTE BUCATINI
+RIGATONI FUSILLI TAGLIATELLE LINGUINE CANNELLONI GRISSINI TARALLI CROSTATA PASTIERA SFOGLIATELLA BABÀ ZEPPOLA BOMBOLONE MARITOZZO CANTUCCI ZABAIONE GRANITA AFFOGATO SAMBUCA MARSALA
+BAROLO LAMBRUSCO NEGRONI BELLINI
+BERNINI GIOTTO BOTTICELLI DONATELLO TIZIANO CANOVA PETRARCA BOCCACCIO MANZONI LEOPARDI PIRANDELLO COLLODI MARCONI FERMI MONTESSORI CAVOUR MAZZINI AUGUSTO CICERONE VIRGILIO
+MARCO_POLO VESPUCCI FELLINI TOTÒ MORRICONE PAVAROTTI CARUSO FERRARI LAMBORGHINI DUCATI CINQUECENTO COPPI BARTALI
+ZAMPOGNA CONTRADA PROCESSIONE LUMINARIA CONFETTI BOMBONIERA SERENATA STORNELLO PIZZICA LIRICA BIENNALE CAROSELLO CINECITTÀ COMMEDIA PANTALONE COLOMBINA GIANDUIA TRESSETTE MORRA
+BILIARDINO TOTOCALCIO LOTTO SCHEDINA CASELLO VAPORETTO FUNIVIA LIDO SDRAIO PEDALÒ CARABINIERE VIGILE ALPINO BERSAGLIERE PARTIGIANO QUIRINALE CAMPIDOGLIO RAGIONIERE GEOMETRA`)},
 {id:'mondo',name:'Mondo e viaggi',desc:'paesi, capitali e meraviglie',words:W(`
 FRANCIA SPAGNA GERMANIA INGHILTERRA GRECIA SVIZZERA RUSSIA CINA GIAPPONE INDIA EGITTO MAROCCO BRASILE ARGENTINA MESSICO CANADA AUSTRALIA AMERICA AFRICA ASIA
 EUROPA CUBA PERÙ TURCHIA OLANDA PORTOGALLO IRLANDA SCOZIA NORVEGIA ISLANDA KENYA PARIGI LONDRA BERLINO MADRID BARCELLONA LISBONA VIENNA ATENE MOSCA
@@ -498,59 +585,183 @@ EQUATORE TROPICO OCEANO ATLANTICO PACIFICO MEDITERRANEO CARAIBI HAWAII ALASKA TE
 FIORDO GEYSER ATOLLO ARCIPELAGO PENISOLA CONTINENTE CANYON GHIACCIAIO ZAINO BAGAGLIO DOGANA VISTO FRONTIERA TURISTA GUIDA CROCIERA SAFARI CAMPEGGIO OSTELLO SOUVENIR
 CARTOLINA ATLANTE MAPPAMONDO ROTTA SCALO DECOLLO ATTERRAGGIO IMBARCO TRAGHETTO CAROVANA SPEDIZIONE ESPLORATORE NOMADE PASSAPORTO SAMURAI NINJA GEISHA SUSHI KIMONO PAGODA
 FARAONE MUMMIA SULTANO COWBOY VICHINGO TANGO SAMBA FLAMENCO CORRIDA PAELLA CROISSANT BAGUETTE CHAMPAGNE WHISKY VODKA TEQUILA CURRY KEBAB HAMBURGER IGLOO
-CANGURO KOALA PANDA BISONTE CASTORO RENNA YETI TOTEM TEMPIO MOSCHEA GRATTACIELO METROPOLI BAZAR CASINÒ OLIMPIADI DOLLARO EURO STERLINA YEN TULIPANO`)}
+CANGURO KOALA PANDA BISONTE CASTORO RENNA YETI TOTEM TEMPIO MOSCHEA GRATTACIELO METROPOLI BAZAR CASINÒ OLIMPIADI DOLLARO EURO STERLINA YEN TULIPANO
+SVEZIA FINLANDIA DANIMARCA POLONIA UNGHERIA ROMANIA BULGARIA CROAZIA SERBIA ALBANIA AUSTRIA BELGIO MALTA CIPRO UCRAINA ISRAELE LIBANO SIRIA IRAN ARABIA
+PAKISTAN NEPAL TIBET MONGOLIA COREA VIETNAM THAILANDIA INDONESIA FILIPPINE SINGAPORE MALDIVE MADAGASCAR SUDAFRICA NIGERIA ETIOPIA TUNISIA ALGERIA LIBIA SENEGAL CONGO
+COLOMBIA VENEZUELA CILE BOLIVIA ECUADOR URUGUAY PANAMA GIAMAICA HAITI GROENLANDIA POLINESIA TAHITI
+BRUXELLES COPENAGHEN STOCCOLMA OSLO HELSINKI DUBLINO EDIMBURGO VARSAVIA BUDAPEST ZURIGO GINEVRA MONTECARLO NIZZA MARSIGLIA SIVIGLIA GERUSALEMME BAGHDAD DELHI BANGKOK SHANGHAI
+HONG_KONG SEUL SYDNEY LOS_ANGELES CHICAGO MIAMI LAS_VEGAS WASHINGTON TORONTO AVANA BUENOS_AIRES MARRAKECH CASABLANCA NAIROBI ZANZIBAR TIMBUCTÙ
+TAJ_MAHAL MACHU_PICCHU PETRA STONEHENGE TORRE_EIFFEL BIG_BEN LOUVRE PARTENONE ACROPOLI CREMLINO BROADWAY MANHATTAN CASA_BIANCA PENTAGONO GRAND_CANYON KILIMANGIARO FUJI BOSFORO SUEZ GIBILTERRA
+PATAGONIA GALAPAGOS BERMUDA BAHAMAS BALI IBIZA SANTORINI CRETA CORSICA BALCANI CAUCASO PIRENEI SCANDINAVIA LAPPONIA TRANSILVANIA BAVIERA PROVENZA NORMANDIA ANDALUSIA MISSISSIPPI
+RENO VOLGA EUFRATE MAR_MORTO MAR_ROSSO BALTICO ARTICO POLO_NORD POLO_SUD
+TORERO GAUCHO SCEICCO BEDUINO MAHARAJA GURU YOGA ORIGAMI BONSAI MANGA KARAOKE TSUNAMI TIFONE MONSONE COCCO MANGO ANANAS AVOCADO TACO BURRITO
+WURSTEL PRETZEL FONDUTA GOULASH CAVIALE FALAFEL HUMMUS COUSCOUS RAMEN WASABI TOFU SAKÈ BARBECUE HOT_DOG PANCAKE MUFFIN RUM SANGRIA MOJITO OKTOBERFEST
+HALLOWEEN RAMADAN KILT CORNAMUSA SOMBRERO PONCHO TURBANTE SARI BOOMERANG CANOA KAYAK RISCIÒ`)},
+{id:'natale',name:'Natale e feste',desc:'presepe, regali e ricorrenze',words:W(`
+PRESEPE ABETE ADDOBBO PALLINA GHIRLANDA VISCHIO AGRIFOGLIO LUCINE PUNTALE FESTONE DONO SORPRESA ELFO BABBO_NATALE SANTA_CLAUS SAN_NICOLA SANTA_LUCIA RE_MAGI INCENSO MIRRA
+MANGIATOIA BUE ASINELLO BETLEMME NAZARETH NATIVITÀ ARCANGELO ERODE AVVENTO VIGILIA CENONE VEGLIONE MESSA MEZZANOTTE ZAMPOGNARO CANTO NOVENA LETTERINA AUGURI TREDICESIMA
+MERCATINO VIN_BRULÉ CIOCCOLATA ZENZERO DATTERO NOCCIOLA ARACHIDE PISTACCHIO MELOGRANO LENTICCHIE COTECHINO ZAMPONE CAPPONE TACCHINO CAPITONE BACCALÀ SPUMANTE BRINDISI BOTTO PETARDO
+CAPODANNO EPIFANIA PASQUA AGNELLO QUARESIMA CORIANDOLI MASCHERINA CHIACCHIERE FRITTELLA CUPIDO CIOCCOLATINO MIMOSA SCHELETRO DOLCETTO SCHERZETTO CANDELINA PALLONCINO INVITO BANCHETTO MATRIMONIO
+SPOSO BOUQUET ANNIVERSARIO BATTESIMO CRESIMA COMUNIONE LAUREA DIPLOMA FALÒ GRIGLIATA PICNIC BANCARELLA LOTTERIA CUCCAGNA FANFARA BANDA PARATA SFILATA CORTEO PUPAZZO
+GHIACCIOLO PATTINAGGIO CAMINETTO CIOCCO TOMBOLATA CARTELLA AMBO TERNO CINQUINA STRENNA SACCO SONAGLIO NEVICATA CAMPANELLA CENTROTAVOLA SEGNAPOSTO PANFORTE STRUFFOLI RICCIARELLI MOSTACCIOLI
+TORRONCINO CROCCANTE MARRON_GLACÉ PANDOLCE`)},
+{id:'cibo',name:'Cibo e cucina',desc:'ingredienti, piatti e fornelli',words:W(`
+ALBICOCCA PRUGNA FICO MELONE KIWI LAMPONE MIRTILLO RIBES POMPELMO CLEMENTINA NESPOLA CACHI AMARENA PINOLO UVETTA ZUCCHINA MELANZANA PEPERONE PEPERONCINO CETRIOLO
+LATTUGA RUCOLA SPINACI BIETOLA CARCIOFO ASPARAGO FINOCCHIO SEDANO PORRO RAPA RAVANELLO BROCCOLO CAVOLFIORE VERZA FAGIOLO PISELLO CECE FAVA MAIS ORZO
+FARRO AVENA GRANO SEGALE SOIA PREZZEMOLO ROSMARINO SALVIA ORIGANO TIMO ALLORO ZAFFERANO VANIGLIA CURCUMA PAPRIKA SENAPE MAIONESE KETCHUP SALSA SUGO
+BESCIAMELLA LIEVITO IMPASTO MOLLICA CROSTA BRICIOLA FETTA TOAST TRAMEZZINO PIZZETTA CRACKER BRIOCHE CIAMBELLA CREMA BUDINO MERINGA PASTICCINO LIQUIRIZIA LECCALECCA SORBETTO
+FRAPPÈ FRULLATO SPREMUTA SUCCO ARANCIATA GAZZOSA LIMONATA CAMOMILLA TISANA YOGURT BISTECCA POLPETTA SPIEDINO SALSICCIA ARROSTO BOLLITO SPEZZATINO FEGATO TRIPPA POLLO
+VITELLO MANZO LARDO STRUTTO TONNO SALMONE MERLUZZO SOGLIOLA ORATA BRANZINO SARDINA ACCIUGA GAMBERO ARAGOSTA COZZA VONGOLA OSTRICA CALAMARO SEPPIA FRITTURA
+COTTURA INGREDIENTE DOSE PIZZICO ASSAGGIO MORSO SORSO BOCCONE PORZIONE ANTIPASTO PRIMO CONTORNO DOLCE DESSERT MERENDA COLAZIONE PRANZO CENA SPUNTINO BUFFET
+MENÙ MANCIA PRENOTAZIONE CHEF MESTOLO FRUSTA MATTARELLO TAGLIERE GRATTUGIA COLAPASTA PADELLA TEGAME CASSERUOLA TEGLIA APRISCATOLE CAVATAPPI MORTAIO CARAFFA CALICE BOCCALE
+TAZZINA CUCCHIAINO TOVAGLIOLO FREEZER FORNELLO MICROONDE DISPENSA VIGNETO VENDEMMIA FRANTOIO MACINA FORNAIO PASTICCERIA ROSTICCERIA MENSA AGRITURISMO DIGIUNO APPETITO GOLA INDIGESTIONE
+VEGETARIANO VEGANO CALORIA VITAMINA PROTEINA GRASSO FIBRA GLUTINE PICCANTE AMARO SALATO ASPRO CRUDO COTTO FRITTO AFFUMICATO SURGELATO SCADENZA LATTINA BARATTOLO
+VASETTO CARTOCCIO`)},
+{id:'natura',name:'Natura e animali',desc:'bestie, piante e paesaggi',words:W(`
+RINOCERONTE IPPOPOTAMO GORILLA SCIMPANZÉ ORANGO BABBUINO LEMURE LEOPARDO GHEPARDO PANTERA GIAGUARO PUMA LINCE IENA SCIACALLO COYOTE PROCIONE PUZZOLA LONTRA FOCA
+TRICHECO ORCA CAPODOGLIO NARVALO ALCE DAINO CAPRIOLO CAMOSCIO STAMBECCO MUFLONE CINGHIALE LEPRE SCOIATTOLO MARMOTTA GHIRO TALPA CRICETO FURETTO DONNOLA ERMELLINO
+VISONE ISTRICE ARMADILLO BRADIPO FORMICHIERE TAPIRO ALPACA DROMEDARIO YAK BUFALO GNU ANTILOPE GAZZELLA STRUZZO FENICOTTERO PELLICANO AIRONE CICOGNA GABBIANO ALBATRO
+CORMORANO PAVONE FAGIANO PERNICE QUAGLIA OCA PICCIONE TORTORA RONDINE PASSERO PETTIROSSO MERLO USIGNOLO CANARINO ALLODOLA PICCHIO UPUPA CIVETTA BARBAGIANNI AVVOLTOIO
+CONDOR POIANA TUCANO COLIBRÌ IGUANA CAMALEONTE LUCERTOLA GECO VIPERA COBRA PITONE ANACONDA ROSPO SALAMANDRA GIRINO LIBELLULA CAVALLETTA GRILLO CICALA COCCINELLA
+SCARABEO MAGGIOLINO LUCCIOLA CALABRONE MOSCERINO PULCE PIDOCCHIO CIMICE TERMITE BRUCO FALENA MILLEPIEDI LOMBRICO SANGUISUGA CHIOCCIOLA CAVALLUCCIO PAGURO MURENA ANGUILLA MANTA
+PESCE_SPADA TROTA CARPA LUCCIO STORIONE PIRANHA BARRACUDA PESCE_PALLA PESCE_ROSSO PLANCTON ALGA ANEMONE BRANCO GREGGE MANDRIA STORMO SCIAME ALVEARE FORMICAIO TANA
+COVO RAGNATELA BOZZOLO CUCCIOLO PULCINO PULEDRO CRINIERA PELLICCIA SQUAMA ZANNA PROBOSCIDE GOBBA BAFFO MUSO FAUCI LETARGO MIGRAZIONE PREDATORE PREDA ESTINZIONE
+FOSSILE MAMMUT RADURA SOTTOBOSCO TORRENTE FOCE DELTA RIVA SCOGLIERA BAIA BARRIERA ABISSO FONDALE FRANA ALLUVIONE SICCITÀ TORNADO LAMPO AURORA CLIMA
+AMBIENTE ECOSISTEMA HABITAT RISERVA LARICE FAGGIO BETULLA CASTAGNO OLMO PIOPPO SALICE CIPRESSO ACERO TIGLIO PLATANO EUCALIPTO BAOBAB SEQUOIA BAMBÙ CACTUS
+AGAVE ALOE FELCE LICHENE ORTICA ROVO GINEPRO MIRTO GINESTRA OLEANDRO GLICINE MAGNOLIA CAMELIA ORTENSIA GERANIO PRIMULA MARGHERITA PAPAVERO NINFEA LOTO
+ORCHIDEA GAROFANO CICLAMINO NARCISO IRIS MUGHETTO LAVANDA GELSOMINO GENZIANA TRIFOGLIO QUADRIFOGLIO SPIGA FIENO PAGLIA LETAME CONCIME ARGILLA GHIAIA FANGO POLVERE
+CORTECCIA LINFA RESINA GHIANDA PIGNA BACCA GERMOGLIO STELO POLLINE NETTARE CLOROFILLA`)},
+{id:'spettacolo',name:'Spettacolo',desc:'cinema, musica, TV e personaggi',words:W(`
+PRODUTTORE COPIONE CIAK RIPRESA MONTAGGIO DOPPIAGGIO SOTTOTITOLI TRAILER SEQUEL REMAKE ANTEPRIMA OSCAR STATUETTA RED_CARPET DIVO DIVA STAR COMPARSA CONTROFIGURA STUNTMAN
+PROTAGONISTA ANTAGONISTA CATTIVO EROINA CAST PROVINO TRUCCO ANIMAZIONE DOCUMENTARIO TRAGEDIA DRAMMA THRILLER HORROR WESTERN FANTASCIENZA MUSICAL CABARET VARIETÀ TELEQUIZ TELEGIORNALE
+TELENOVELA PUNTATA EPISODIO ZAPPING PUBBLICITÀ SPOT DIRETTA REPLICA STUDIO REGIA MICROFONO RIFLETTORE TELECAMERA CINEPRESA PELLICOLA PROIETTORE POPCORN PLATEA LOGGIONE CAMERINO
+QUINTE RIBALTA APPLAUSO BIS OVAZIONE DEBUTTO TOURNÉE VINILE ALBUM SINGOLO CLASSIFICA TORMENTONE RITORNELLO STROFA MELODIA ARMONIA ACCORDO SPARTITO PENTAGRAMMA DIAPASON
+METRONOMO DIRETTORE SOLISTA QUARTETTO BAND ROCK POP JAZZ BLUES RAP PUNK METAL REGGAE TECHNO LISCIO VALZER TWIST BALLETTO TUTÙ PIROETTA
+COREOGRAFIA DJ CUFFIE ALTOPARLANTE BASSO SASSOFONO CLARINETTO TROMBONE VIOLONCELLO CONTRABBASSO ORGANO ARMONICA UKULELE BANJO XILOFONO NACCHERE
+ZORRO TARZAN DRACULA FRANKENSTEIN SHERLOCK POIROT JAMES_BOND BATMAN SUPERMAN SPIDERMAN HULK JOKER TOPOLINO PAPERINO PIPPO PLUTO SNOOPY GARFIELD ASTERIX OBELIX
+LUPIN HEIDI GOLDRAKE SHREK NEMO SIMBA BAMBI DUMBO YODA DARTH_VADER HARRY_POTTER FRODO GANDALF KING_KONG GODZILLA TERMINATOR ROCKY RAMBO JACK_SPARROW AMLETO
+OTELLO NAPOLEONE CLEOPATRA EINSTEIN MOZART BEETHOVEN PICASSO VAN_GOGH SHAKESPEARE CHAPLIN HITCHCOCK DISNEY MARILYN ELVIS BEATLES MADONNA
+ASTRONAVE ALIENO MARZIANO ZOMBIE MUTANTE SUPEREROE CYBORG ANDROIDE UFO SPADA_LASER`)},
+{id:'sport',name:'Sport e giochi',desc:'campi, gare e passatempi',words:W(`
+BASKET PALLAVOLO RUGBY GOLF HOCKEY BASEBALL CRICKET PING_PONG BADMINTON PADEL PALLANUOTO PALLAMANO BOWLING BILIARDO FRECCETTE CICLISMO ATLETICA GINNASTICA JUDO KARATE
+LOTTA SUMO BOXE WRESTLING EQUITAZIONE IPPICA CANOTTAGGIO SURF WINDSURF REGATA IMMERSIONE APNEA SNOWBOARD BOB SLITTINO CURLING ALPINISMO ARRAMPICATA TREKKING PARAPENDIO
+RALLY FORMULA_UNO MOTOCROSS KART GRAN_PREMIO PIT_STOP BOLIDE GOL TRAVERSA FUORIGIOCO PUNIZIONE CORNER DRIBBLING ASSIST AUTOGOL PAREGGIO SCONFITTA RECUPERO CARTELLINO AMMONIZIONE
+ESPULSIONE PANCHINA SPOGLIATOIO TRIBUNA ULTRAS STRISCIONE INNO MAGLIA BOMBER MEDIANO TERZINO ATTACCANTE DIFENSORE CENTROCAMPO MISTER TATTICA CONTROPIEDE TRIPLETTA CAMPIONATO MONDIALE
+EUROPEO FINALE SEMIFINALE GIRONE PROMOZIONE INGAGGIO SET MATCH ACE ROVESCIO DRITTO SERVIZIO TIEBREAK SLAM WIMBLEDON STAFFETTA SPRINT GIAVELLOTTO ASTA DECATHLON
+TRIATHLON RECORD PRIMATO CRONOMETRO FOTOFINISH DOPING ALLENAMENTO STRETCHING FLESSIONE ADDOMINALI BILANCIERE MANUBRIO CYCLETTE BORRACCIA POLSINO PARASTINCHI GINOCCHIERA GUANTONE TUTA SCARPETTA
+TIFO TROFEO FAIR_PLAY SQUALIFICA CARTE MAZZO ASSO FANTE POKER BLUFF FICHE ROULETTE TABELLONE SEGNALINO CASELLA SCACCO_MATTO ARROCCO ALFIERE PEDONE DOMINO
+TRIS NASCONDINO MOSCA_CIECA BIGLIE FIGURINE YOYO HULA_HOOP FRISBEE SKATEBOARD MONOPATTINO TRICICLO VIDEOGIOCO JOYSTICK LIVELLO PUNTEGGIO GAME_OVER CRUCIVERBA REBUS SUDOKU INDOVINELLO
+QUIZ ENIGMA PELUCHE SOLDATINO MACCHININA TRENINO BURATTINO MARIONETTA GIROTONDO SCIVOLO DONDOLO SECCHIELLO PALETTA`)},
+{id:'fiabe',name:'Fiabe e fantasia',desc:'magie, cavalieri e creature',words:W(`
+PRINCIPESSA ORCO TROLL GNOMO FOLLETTO GOBLIN FENICE GRIFONE CENTAURO MINOTAURO CICLOPE CHIMERA IDRA PEGASO BASILISCO KRAKEN LUPO_MANNARO SPETTRO DEMONE GOLEM
+BACCHETTA INCANTESIMO MALEDIZIONE SORTILEGIO POZIONE ELISIR CALDERONE GRIMORIO PERGAMENA RUNA AMULETO TALISMANO PROFEZIA VEGGENTE ALCHIMISTA STREGONE NEGROMANTE SCIAMANO DRUIDO MATRIGNA
+SORELLASTRA RANOCCHIO BESTIA CENERENTOLA BIANCANEVE RAPERONZOLO POLLICINO CAPPUCCETTO HANSEL GRETEL ALADINO SINBAD ALÌ_BABÀ SHERAZADE MERLINO ARTÙ EXCALIBUR LANCILLOTTO CAMELOT GRAAL
+ROBIN_HOOD PETER_PAN UNCINO TRILLI ALICE CAPPELLAIO STREGATTO BIANCONIGLIO MAGO_DI_OZ GULLIVER GEPPETTO LUCIGNOLO MANGIAFUOCO SIRENETTA BARBABLÙ PIFFERAIO ANATROCCOLO ARCOLAIO TRECCIA LIETO_FINE
+MORALE NARRATORE CANTASTORIE MENESTRELLO GIULLARE BUFFONE SCUDIERO PALADINO ARCIERE GUERRIERO AMAZZONE VALCHIRIA BARBARO ORDA CROCIATA TORNEO ARMATURA ELMO CORAZZA MAZZA
+ASCIA PUGNALE BALESTRA CATAPULTA ARIETE FOSSATO SEGRETE TORRIONE STENDARDO STEMMA FEUDO VASSALLO CONTE DUCA BARONE MARCHESE DAMIGELLA PAGGIO ARALDO REAME
+IMPERATRICE VISIR HAREM MIRAGGIO PORTALE DIMENSIONE CAVERNA ANTRO CRIPTA TOMBA SARCOFAGO CATACOMBA ROVINE RELIQUIA FORZIERE SCRIGNO DOBLONE BOTTINO GALEONE VELIERO
+BUCANIERE CORSARO TESCHIO NAUFRAGO ZATTERA TRITONE NETTUNO TRIDENTE ATLANTIDE OLIMPO ULISSE ACHILLE ERCOLE ZEUS VENERE APOLLO CLONE TELEPATIA INVISIBILITÀ SUPERPOTERE
+RIBELLE HOBBIT`)}
 ];
 {const seen=new Set();for(const p of PACKS)p.words=p.words.filter(w=>!seen.has(w)&&seen.add(w))}
 
 /* ================= DATI E CODICI ================= */
-const SUN=['#ffe27a','#ffb52e','#ff7a1a','#fff3c4'],MOON=['#9be8ff','#6c8dff','#a05cff','#e6f6ff'],ROCK=['#aab0c4','#7d839b','#5b6079'],HOLE=['#ff3df0','#7a2cff','#00e5ff','#ffffff'];
+const SUN=['#ffe27a','#ffb52e','#ff7a1a','#fff3c4'],MOON=['#9be8ff','#6c8dff','#a05cff','#e6f6ff'],COMET=['#b6ffd8','#2fe6a0','#0aa37a','#eafff4'],ROCK=['#aab0c4','#7d839b','#5b6079'],HOLE=['#ff3df0','#7a2cff','#00e5ff','#ffffff'];
 const T={
- a:{name:'Sole',art:'il Sole',cap:'Il Sole',del:'del Sole',turno:'TURNO DEL SOLE',inizia:'INIZIA IL SOLE',vince:'VINCE IL SOLE!',ing:'è stato inghiottito',cols:SUN},
- b:{name:'Luna',art:'la Luna',cap:'La Luna',del:'della Luna',turno:'TURNO DELLA LUNA',inizia:'INIZIA LA LUNA',vince:'VINCE LA LUNA!',ing:'è stata inghiottita',cols:MOON}};
-const GL={a:'sun',b:'moon',n:'rock',x:'hole'};
-const RN={a:'stella del Sole',b:'stella della Luna',n:'asteroide',x:'Buco Nero'};
+ a:{name:'Sole',art:'il Sole',cap:'Il Sole',del:'del Sole',turno:'TURNO DEL SOLE',inizia:'INIZIA IL SOLE',vince:'VINCE IL SOLE!',ing:'è stato inghiottito',solo:'solo',cols:SUN},
+ b:{name:'Luna',art:'la Luna',cap:'La Luna',del:'della Luna',turno:'TURNO DELLA LUNA',inizia:'INIZIA LA LUNA',vince:'VINCE LA LUNA!',ing:'è stata inghiottita',solo:'sola',cols:MOON},
+ c:{name:'Cometa',art:'la Cometa',cap:'La Cometa',del:'della Cometa',turno:'TURNO DELLA COMETA',inizia:'INIZIA LA COMETA',vince:'VINCE LA COMETA!',ing:'è stata inghiottita',solo:'sola',cols:COMET}};
+const GL={a:'sun',b:'moon',c:'comet',n:'rock',x:'hole'};
+const RN={a:'stella del Sole',b:'stella della Luna',c:'stella della Cometa',n:'asteroide',x:'Buco Nero'};
+/* Tavoli: 0 classico 5×5, 1 lampo 4×4, 2 grande 6×6 */
+const SIZES=[25,16,36],COLS=[5,4,6];
+const CLASSIC={size:0,teams:2,holes:1,nova:0,split:0,ht:0,ha:0};
+const teamsOf=c=>c&&c.teams===3?['a','b','c']:['a','b'];
 
 const LS='eclissi.v1';
-const DEF=()=>({settings:{packs:1,start:0,timer:0,confirm:true,sound:true,dual:true,url:''},custom:'',session:null,series:{a:0,b:0},game:null});
+const DEF=()=>({settings:{packs:1,start:0,timer:0,confirm:true,sound:true,dual:true,url:'',teams:2,size:0,holes:1,nova:false,chal:false,split:false,tour:0,hamt:0,hwho:0},custom:'',session:null,series:{a:0,b:0,c:0},tl:null,champ:null,game:null});
 let store=DEF();
-try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o&&typeof o==='object'){store=Object.assign(DEF(),o);store.settings=Object.assign(DEF().settings,o.settings||{});store.series=Object.assign({a:0,b:0},o.series||{})}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o&&typeof o==='object'){store=Object.assign(DEF(),o);store.settings=Object.assign(DEF().settings,o.settings||{});store.series=Object.assign({a:0,b:0,c:0},o.series||{})}}catch(e){}
+{const s=store.settings;if(s.teams!==3)s.teams=2;if(![0,1,2].includes(s.size))s.size=0;if(s.holes!==3)s.holes=1;
+ /* partite salvate da una versione precedente */
+ const g=store.game;if(g){if(!Array.isArray(g.words)||!Array.isArray(g.roles)||g.words.length!==g.roles.length)store.game=null;else{if(!g.cfg)g.cfg=Object.assign({},CLASSIC);if(!g.out)g.out=[];if(g.nova===undefined)g.nova=null;if(g.bonus===undefined)g.bonus=null;if(g.ch===undefined)g.ch=null}}}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
 
 function hash32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return h>>>0}
 function rng(s){let a=hash32(s);return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-/* Codice partita: 7 caratteri = seme (20 bit) + numero partita (5) + mazzi (3) + parole personalizzate (1) + chi inizia (2) + controllo (3) */
+/* Codice partita: 9 caratteri. In ordine: seme (16 bit), numero partita (5), mazzi (9), parole personalizzate (1), chi inizia (2),
+   tavolo (2), tre squadre (1), tre Buchi Neri (1), Supernova (1), mazzo conteso (1), squadra con stelle in meno (2), quante (1), controllo (3).
+   I vecchi codici a 7 e 8 caratteri vengono ancora letti. */
 const A32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const FIELDS=[['seed',16],['idx',5],['packs',9],['custom',1],['start',2],['size',2],['t3',1],['h3',1],['nova',1],['split',1],['ht',2],['h2',1]];
 function encodeCode(o){
-  const v=[(o.seed>>>15)&31,(o.seed>>>10)&31,(o.seed>>>5)&31,o.seed&31,o.idx&31,(o.packs&7)|(o.custom?8:0)];
-  let cs=0;v.forEach((x,i)=>cs+=(i+1)*x);
-  v.push((o.start&3)|((cs%8)<<2));
-  const s=v.map(x=>A32[x]).join('');return s.slice(0,4)+'-'+s.slice(4);
+  const f={seed:o.seed,idx:o.idx,packs:o.packs,custom:o.custom?1:0,start:o.start,size:o.size,t3:o.teams===3?1:0,h3:o.holes===3?1:0,nova:o.nova?1:0,split:o.split?1:0,ht:o.ht,h2:o.ha===2?1:0};
+  let n=0;for(const[k,b]of FIELDS)n=n*2**b+((f[k]|0)%2**b);
+  const low=n%4;n=Math.floor(n/4);
+  const v=[];for(let i=0;i<8;i++){v.unshift(n%32);n=Math.floor(n/32)}
+  let cs=low*9;v.forEach((x,i)=>cs+=(i+1)*x);
+  v.push(low|((cs%8)<<2));
+  const s=v.map(x=>A32[x]).join('');return s.slice(0,3)+'-'+s.slice(3,6)+'-'+s.slice(6);
 }
 function decodeCode(str){
-  const s=String(str).toUpperCase().replace(/[^A-Z0-9]/g,'');if(s.length!==7)return null;
+  const s=String(str).toUpperCase().replace(/[^A-Z0-9]/g,'');if(s.length<7||s.length>9)return null;
   const v=[...s].map(c=>A32.indexOf(c));if(v.some(x=>x<0))return null;
-  let cs=0;for(let i=0;i<6;i++)cs+=(i+1)*v[i];
-  if(((v[6]>>2)&7)!==cs%8)return null;
-  const start=v[6]&3;if(start>2)return null;
-  return{seed:(v[0]<<15)|(v[1]<<10)|(v[2]<<5)|v[3],idx:v[4],packs:v[5]&7,custom:(v[5]>>3)&1,start};
+  if(s.length<9){
+    const n=s.length-1;let cs=0;for(let i=0;i<n;i++)cs+=(i+1)*v[i];
+    if(((v[n]>>2)&7)!==cs%8)return null;
+    const start=v[n]&3;if(start>2)return null;
+    const seed=(v[0]<<15)|(v[1]<<10)|(v[2]<<5)|v[3],code=s.slice(0,4)+'-'+s.slice(4);
+    return Object.assign(n===6?{seed,idx:v[4],packs:v[5]&7,custom:(v[5]>>3)&1,start}:{seed,idx:v[4],packs:v[5]|((v[6]&15)<<5),custom:(v[6]>>4)&1,start},CLASSIC,{code});
+  }
+  const low=v[8]&3;let cs=low*9;for(let i=0;i<8;i++)cs+=(i+1)*v[i];
+  if(((v[8]>>2)&7)!==cs%8)return null;
+  let n=0;for(let i=0;i<8;i++)n=n*32+v[i];n=n*4+low;
+  const f={};for(const[k,b]of FIELDS.slice().reverse()){f[k]=n%2**b;n=Math.floor(n/2**b)}
+  if(f.size>2||(!f.t3&&(f.start===3||f.ht===3)))return null;
+  return{seed:f.seed,idx:f.idx,packs:f.packs,custom:f.custom,start:f.start,size:f.size,teams:f.t3?3:2,holes:f.h3?3:1,nova:f.nova,split:f.split,ht:f.ht,ha:f.ht?(f.h2?2:1):0,code:s.slice(0,3)+'-'+s.slice(3,6)+'-'+s.slice(6)};
 }
 function parseCustom(txt){const out=[],seen=new Set();for(const raw of String(txt||'').split(/[\n,;]+/)){const w=raw.trim().replace(/\s+/g,' ').toUpperCase();if(w&&w.length<=18&&!seen.has(w)){seen.add(w);out.push(w)}}return out}
 function buildPool(mask,custom){const out=[],seen=new Set();PACKS.forEach((p,i)=>{if(mask>>i&1)for(const w of p.words)if(!seen.has(w)){seen.add(w);out.push(w)}});if(custom)for(const w of custom)if(!seen.has(w)){seen.add(w);out.push(w)}return out}
-const gamesIn=n=>Math.min(32,Math.floor(n/25));
-/* Dal codice si ricavano sempre la mappa (9-8-7-1) e, se il mazzo è quello standard, anche le 25 parole */
+const gamesIn=(n,N=25)=>Math.min(32,Math.floor(n/N));
+/* Mazzo conteso: il tavolo prende parti uguali da ogni mazzo attivo */
+const splitGroups=mask=>PACKS.filter((p,i)=>mask>>i&1).map(p=>p.words);
+const splitShares=(N,k)=>Array.from({length:k},(_,i)=>Math.floor(N/k)+(i<N%k?1:0));
+function splitGames(mask,N){const gs=splitGroups(mask);if(gs.length<2)return 0;const sh=splitShares(N,gs.length);return Math.min(32,...gs.map((g,i)=>sh[i]?Math.floor(g.length/sh[i]):32))}
+function splitWords(c,N){
+  const gs=splitGroups(c.packs),games=splitGames(c.packs,N);if(!games)return null;
+  const sh=splitShares(N,gs.length),k=c.idx%games;let out=[];
+  gs.forEach((g,i)=>{const perm=shuffle(g.slice(),rng('S|'+c.seed+'|'+c.packs+'|'+i+'|'+g.length));out=out.concat(perm.slice(k*sh[i],k*sh[i]+sh[i]))});
+  return shuffle(out,rng('P|'+c.seed+'|'+c.idx));
+}
+/* Quante carte per ruolo. Chi inizia ha una stella in più; i Buchi Neri in più e le stelle tolte a una squadra cambiano il numero di asteroidi */
+function roleCounts(c,start){
+  const N=SIZES[c.size],three=c.teams===3,base=three?{25:6,16:4,36:9}[N]:{25:8,16:5,36:12}[N],k={n:0,x:c.holes};let used=c.holes;
+  for(const t of teamsOf(c)){let q=base+(t===start?1:0);if(c.ht&&'abc'[c.ht-1]===t)q=Math.max(1,q-c.ha);k[t]=q;used+=q}
+  k.n=N-used;return k;
+}
+/* Dal codice si ricavano sempre la mappa e, se il mazzo è quello standard, anche le parole */
 function derive(c,custom){
+  const N=SIZES[c.size],ts=teamsOf(c),classic=c.size===0&&c.teams===2&&c.holes===1&&!c.ht;
   let words=null;
-  if(!c.custom||custom){
+  if(c.split)words=splitWords(c,N);
+  else if(!c.custom||custom){
     const pool=buildPool(c.packs,c.custom?custom:null);
-    if(pool.length>=25){const perm=shuffle(pool.slice(),rng('W|'+c.seed+'|'+c.packs+'|'+pool.length));const k=c.idx%gamesIn(pool.length);words=perm.slice(k*25,k*25+25)}
+    if(pool.length>=N){const perm=shuffle(pool.slice(),rng('W|'+c.seed+'|'+c.packs+'|'+pool.length));const k=c.idx%gamesIn(pool.length,N);words=perm.slice(k*N,k*N+N)}
   }
-  const r=rng('L|'+c.seed+'|'+c.idx);
-  const coin=r()<.5?'a':'b';
-  const start=c.start===1?'a':c.start===2?'b':coin,other=start==='a'?'b':'a';
-  const roles=shuffle([...Array(9).fill(start),...Array(8).fill(other),...Array(7).fill('n'),'x'],r);
-  return{words,roles,start};
+  const r=rng('L|'+c.seed+'|'+c.idx+(classic?'':'|'+[c.size,c.teams,c.holes,c.ht,c.ha].join('.')));
+  let start;
+  if(c.teams===3){const coin=ts[Math.floor(r()*3)];start=c.start?ts[c.start-1]:coin}
+  else{const coin=r()<.5?'a':'b';start=c.start===1?'a':c.start===2?'b':coin}
+  const k=roleCounts(c,start),arr=[];
+  for(const t of[start,...ts.filter(t=>t!==start)])for(let i=0;i<k[t];i++)arr.push(t);
+  for(let i=0;i<k.n;i++)arr.push('n');
+  for(let i=0;i<k.x;i++)arr.push('x');
+  const roles=shuffle(arr,r);
+  let nova=null;
+  if(c.nova){const rn=rng('N|'+c.seed+'|'+c.idx);nova={};for(const t of ts){const ix=[];roles.forEach((x,i)=>{if(x===t)ix.push(i)});nova[t]=ix[Math.floor(rn()*ix.length)]}}
+  return{words,roles,start,nova};
 }
 
 /* ================= QR (versioni 1-6, dati in byte) ================= */
@@ -607,13 +818,19 @@ const QR=(()=>{
 /* ---------- collegamento alla mappa per i telefoni ---------- */
 const VTAG=(hash32(PACKS.map(p=>p.words.join(' ')).join('|'))%1296).toString(36).padStart(2,'0');
 function linkBase(){const u=(store.settings.url||'').trim();if(/^https?:\/\//i.test(u))return u.split('#')[0];return/^https?:$/.test(location.protocol)?location.origin+location.pathname:''}
-function mapLink(code){const b=linkBase();return b?b+'#m='+code.replace('-','')+'.'+VTAG:''}
+/* Se la partita in corso è nata con un elenco di parole diverso (file aggiornato a metà partita), il telefono riceve solo le posizioni */
+function mapLink(code){
+  const b=linkBase();if(!b)return'';
+  const g=store.game,c=decodeCode(code);let tag=VTAG;
+  if(g&&g.code===code&&c&&!c.custom&&g.words){const d=derive(c,null);if(!d.words||d.words.join('|')!==g.words.join('|'))tag='old'}
+  return b+'#m='+code.replace(/-/g,'')+'.'+tag;
+}
 function qrBlock(){const g=store.game,l=g&&mapLink(g.code),s=l&&QR.svg(l);return s?`<div class="qrbox">${s}<p><b>Oracoli:</b> inquadrate il QR con il telefono e la Mappa Celeste si apre lì. Gli Esploratori non lo inquadrano!</p></div>`:''}
-function loadMarks(code){try{const a=JSON.parse(localStorage.getItem('eclissi.m')||'null');if(a&&a.code===code&&Array.isArray(a.m)&&a.m.length===25)return a.m}catch(e){}return Array(25).fill(0)}
+function loadMarks(code,n){try{const a=JSON.parse(localStorage.getItem('eclissi.m')||'null');if(a&&a.code===code&&Array.isArray(a.m)&&a.m.length===n)return a.m}catch(e){}return Array(n).fill(0)}
 function saveMarks(code,m){try{localStorage.setItem('eclissi.m',JSON.stringify({code,m}))}catch(e){}}
-function openCompanion(c,old){const d=derive(c,null);closeModal();showMap({roles:d.roles,words:old?null:d.words,start:d.start,code:encodeCode(c),old},{companion:true})}
+function openCompanion(c,old){const d=derive(c,null);closeModal();showMap({roles:d.roles,words:old?null:d.words,start:d.start,nova:d.nova,code:c.code||encodeCode(c),old},{companion:true})}
 function openFromHash(){
-  const h=/^#m=([A-Za-z0-9-]{7,8})(?:\.([a-z0-9]{1,4}))?$/.exec(location.hash);if(!h)return;
+  const h=/^#m=([A-Za-z0-9-]{7,11})(?:\.([a-z0-9]{1,4}))?$/.exec(location.hash);if(!h)return;
   const c=decodeCode(h[1]);if(!c){toast('Collegamento non valido: inquadra di nuovo il QR.');return}
   openCompanion(c,!!h[2]&&h[2]!==VTAG);
 }
@@ -668,7 +885,7 @@ function burst(x,y,cols,n,o={}){
       size:(o.size||7)*(.6+Math.random()*.9),c:pick(cols),rot:Math.random()*6.28,vr:(Math.random()-.5)*6,fade:true})}
 }
 let celT=[];
-function stopCelebrate(){celT.forEach(clearInterval);celT=[]}
+function stopCelebrate(){celT.forEach(clearInterval);celT=[];parts=parts.filter(p=>p.t!=='conf')}
 function celebrate(t){
   stopCelebrate();const cols=[...T[t].cols,'#ffffff'];let n=0;
   celT.push(setInterval(()=>{n++;
@@ -695,6 +912,7 @@ const sfx={
   charge(){tone(180,.55,{type:'sawtooth',g:.06,to:760,a:.35});noise(.55,{type:'bandpass',f:400,to:3200,g:.05,a:.4,q:2})},
   flip(){noise(.25,{type:'bandpass',f:1300,to:300,g:.18,q:.8})},
   good(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.38,{type:'triangle',g:.18,at:i*.07}));tone(2093,.6,{g:.06,at:.35})},
+  nova(){[784,988,1175,1568,1976,2349].forEach((f,i)=>tone(f,.55,{type:'triangle',g:.16,at:i*.06}));noise(.7,{type:'bandpass',f:1800,to:6000,g:.07,q:1.2})},
   rock(){tone(150,.32,{to:52,g:.36});noise(.26,{f:500,to:100,g:.26})},
   enemy(){tone(330,.22,{type:'sawtooth',g:.12,to:262});tone(247,.42,{type:'sawtooth',g:.12,to:156,at:.2})},
   hole(){tone(220,2.2,{type:'sawtooth',g:.2,to:24,a:.05});tone(110,2.2,{g:.34,to:20});noise(2.2,{f:2200,to:60,g:.3,a:.4})},
@@ -732,10 +950,10 @@ function holdButton(b,fn){
   b.addEventListener('contextmenu',e=>e.preventDefault());
 }
 const RULES=`<h2>Come si gioca</h2>
-<p class="lead">Due squadre, <b class="a">Sole</b> e <b class="b">Luna</b>, si sfidano a ritrovare le proprie stelle nascoste dietro 25 parole. Si gioca da 4 persone in su.</p>
+<p class="lead">Due squadre, <b class="a">Sole</b> e <b class="b">Luna</b>, si sfidano a ritrovare le proprie stelle nascoste dietro le parole del tavolo. Si gioca da 4 persone in su.</p>
 <ol class="rules">
 <li><b>Squadre e Oracoli.</b> Ogni squadra sceglie un <b>Oracolo</b>; tutti gli altri sono <b>Esploratori</b>. I due Oracoli si siedono vicini, dalla stessa parte del tavolo.</li>
-<li><b>La Mappa Celeste.</b> Solo gli Oracoli possono guardarla: mostra che cosa si nasconde dietro ogni parola. La squadra che inizia ha <b>9 stelle</b> da trovare, l'altra <b>8</b>. Ci sono poi <b>7 asteroidi</b> e <b>1 Buco Nero</b>.</li>
+<li><b>La Mappa Celeste.</b> Solo gli Oracoli possono guardarla: mostra che cosa si nasconde dietro ogni parola. Nel tavolo classico la squadra che inizia ha <b>9 stelle</b> da trovare, l'altra <b>8</b>. Ci sono poi <b>7 asteroidi</b> e <b>1 Buco Nero</b>.</li>
 <li><b>L'indizio.</b> Al proprio turno l'Oracolo dice <b>una sola parola e un numero</b>: la parola deve collegare più stelle della sua squadra, il numero dice quante. Per esempio «Acqua, 3». Niente gesti, smorfie o commenti! L'indizio non può essere una parola ancora visibile sul tavolo, né una sua variante.</li>
 <li><b>I tentativi.</b> Gli Esploratori discutono e toccano una parola alla volta. Devono fare almeno un tentativo e possono farne al massimo <b>il numero dell'indizio più uno</b>. Possono fermarsi quando vogliono con «Passa il turno». Con 0 oppure ∞ i tentativi sono liberi. Il conto lo tenete voi: lo schermo mostra quante parole avete svelato nel turno.</li>
 <li><b>Che cosa si svela.</b>
@@ -747,6 +965,16 @@ const RULES=`<h2>Come si gioca</h2>
 </ul></li>
 <li><b>Vittoria.</b> Vince chi trova per primo tutte le proprie stelle, anche se l'ultima la svelano per errore gli avversari.</li>
 </ol>
+<h3>Varianti</h3>
+<ul class="rules">
+<li><b>Tre squadre.</b> Entra in gioco la <b class="c">Cometa</b>. Chi tocca un Buco Nero esce dalla partita e le altre due squadre continuano. Vince chi trova tutte le proprie stelle o resta da sola in gioco.</li>
+<li><b>Tavolo lampo e tavolo grande.</b> 16 parole per una partita veloce, 36 per una lunga.</li>
+<li><b>Brivido.</b> I Buchi Neri sono tre.</li>
+<li><b>Supernova.</b> Una stella per squadra è una Supernova, segnata sulla Mappa Celeste. La squadra che trova la propria gioca un turno in più.</li>
+<li><b>Sfide dell'Oracolo.</b> A ogni turno lo schermo detta una regola per l'indizio. Se non vi piace, toccatela per cambiarla.</li>
+<li><b>Mazzo conteso.</b> Ogni squadra sceglie un mazzo e il tavolo prende parti uguali da ciascuno.</li>
+<li><b>Torneo.</b> Vince chi arriva per primo a 2 o 3 vittorie, e la squadra che inizia cambia a ogni partita. Con «Stelle in meno» una squadra ha una o due stelle in meno da trovare.</li>
+</ul>
 <h3>Giocare attorno a un tavolo</h3>
 <p>All'inizio della partita gli Oracoli guardano la Mappa Celeste sul portatile mentre gli altri si voltano, e la <b>fotografano con il telefono</b>. Poi il portatile resta al centro del tavolo, con le parole in vista per tutti. Se serve, la mappa si può riaprire in ogni momento dal pulsante «Mappa Celeste».</p>
 <p>Se il gioco è online, all'inizio di ogni partita compare un <b>QR</b>: gli Oracoli lo inquadrano con il telefono e la mappa si apre lì, senza che nessuno debba voltarsi. In alternativa un Oracolo può aprire il gioco su un secondo dispositivo e inserire il <b>codice partita</b> da «Sono un Oracolo».</p>
@@ -755,13 +983,21 @@ const RULES=`<h2>Come si gioca</h2>
 /* ================= HOME ================= */
 function renderHome(){
   const s=store.settings,pk=$('#packs');pk.innerHTML='';
-  PACKS.forEach((p,i)=>{const b=el('button','chip'+((s.packs>>i&1)?' on':''),`<b>${p.name}</b><small>${p.words.length} parole · ${p.desc}</small>`);b.type='button';b.setAttribute('aria-pressed',!!(s.packs>>i&1));
+  PACKS.forEach((p,i)=>{const b=el('button','chip'+((s.packs>>i&1)?' on':''),`<b>${p.name}</b><small>${p.words.length} parole</small>`);b.type='button';b.title=p.desc;b.setAttribute('aria-pressed',!!(s.packs>>i&1));
     b.onclick=()=>{s.packs^=1<<i;save();sfx.tap();renderHome()};pk.appendChild(b)});
+  $('#packAll').onclick=()=>{s.packs=(1<<PACKS.length)-1;save();sfx.tap();renderHome()};
+  $('#packOne').onclick=()=>{s.packs=1;save();sfx.tap();renderHome()};
+  const three=s.teams===3;
+  if(!three){if(s.start===3)s.start=0;if(s.hwho===3)s.hwho=0}
+  $$('.only3').forEach(b=>b.hidden=!three);$('#hwhoRow').hidden=!s.hamt;
   $$('.seg').forEach(seg=>$$('button',seg).forEach(b=>b.classList.toggle('on',String(s[seg.dataset.key])===b.dataset.v)));
   $$('.tog input').forEach(i=>i.checked=!!s[i.dataset.key]);
   $('#custom').value=store.custom||'';$('#webUrl').value=s.url||'';urlInfo();
   $('#bResume').hidden=!(store.game&&!store.game.winner);
-  $('#serA').textContent=store.series.a;$('#serB').textContent=store.series.b;
+  $('#serA').textContent=store.series.a;$('#serB').textContent=store.series.b;$('#serC').textContent=store.series.c||0;
+  $$('.series .s3').forEach(e=>e.hidden=!three);
+  const ti=$('#tourInfo');ti.hidden=!s.tour;
+  ti.textContent=store.champ?'Torneo vinto: la prossima partita ne apre uno nuovo.':'Torneo in corso: vince chi arriva per primo a '+s.tour+' vittorie.';
   poolInfo();
 }
 function urlInfo(){
@@ -770,65 +1006,112 @@ function urlInfo(){
   p.textContent=bad?"L'indirizzo deve iniziare con https://":b?'QR attivo. I telefoni apriranno: '+b:'QR non attivo: il gioco è aperto da un file e non è indicato nessun indirizzo.';
 }
 function poolInfo(){
-  const n=buildPool(store.settings.packs,parseCustom(store.custom)).length,p=$('#poolInfo');
-  p.classList.toggle('warn',n<25);
-  p.innerHTML=n>=25?`<b>${n}</b> parole nel mazzo: ${gamesIn(n)} partite senza ripetizioni`:'Servono almeno 25 parole: attiva un mazzo o aggiungi parole.';
+  const s=store.settings,N=SIZES[s.size]||25,p=$('#poolInfo');
+  if(s.split){
+    const k=splitGroups(s.packs).length,games=splitGames(s.packs,N);
+    p.classList.toggle('warn',!games);
+    p.innerHTML=games?`Mazzo conteso: <b>${k}</b> mazzi in parti uguali, ${games} partite senza ripetizioni`:'Mazzo conteso: attiva almeno due mazzi.';
+    return;
+  }
+  const n=buildPool(s.packs,parseCustom(store.custom)).length;
+  p.classList.toggle('warn',n<N);
+  p.innerHTML=n>=N?`<b>${n}</b> parole nel mazzo: ${gamesIn(n,N)} partite senza ripetizioni`:`Servono almeno ${N} parole: attiva un mazzo o aggiungi parole.`;
 }
 function goHome(){clearLater();stopCelebrate();busy=false;$('#end').classList.remove('show');$('#map').classList.remove('show');closeModal();setScreen('home');renderHome()}
 
 /* ================= PARTITA ================= */
 let cards=[],sel=-1,busy=false,hist=[],tLeft=0,hov=null;
 const G=()=>store.game;
-function remaining(t){const g=G();let n=0;for(let i=0;i<25;i++)if(g.roles[i]===t&&!g.revealed[i])n++;return n}
-const totalOf=t=>G().start===t?9:8;
+const TS=()=>teamsOf(G()&&G().cfg);
+function remaining(t){const g=G();let n=0;for(let i=0;i<g.roles.length;i++)if(g.roles[i]===t&&!g.revealed[i])n++;return n}
+const totalOf=t=>G().roles.filter(r=>r===t).length;
+const isNova=i=>{const g=G();return!!g.nova&&Object.keys(g.nova).some(t=>g.nova[t]===i)};
+function nextTeam(t){const g=G(),ts=TS();let k=ts.indexOf(t);for(let n=0;n<ts.length;n++){k=(k+1)%ts.length;if(!g.out.includes(ts[k]))return ts[k]}return t}
+/* Sfide dell'Oracolo: una regola per l'indizio, pescata a ogni turno */
+const CHAL=['Solo un verbo','Solo un aggettivo','Un nome proprio di persona o di luogo','Una parola di cinque lettere al massimo','Una parola di almeno otto lettere','Una parola che inizia per {L}',
+ 'Una parola senza la lettera A','Una parola senza la lettera E','Una parola al plurale','Una parola con una doppia, come «gatto»','Una parola in inglese','Una parola in dialetto',
+ 'Un titolo di film, canzone o libro','Qualcosa che si mangia o si beve','Un animale','Un mestiere','Un luogo','Un oggetto che si trova in questa stanza','Un\'emozione o uno stato d\'animo',
+ 'Indizio sussurrato','Indizio cantato','Indizio con la voce da robot','Un gesto al posto della parola: si dice solo il numero','Un verso o un rumore al posto della parola',
+ 'Indizio per almeno tre parole','Occhi chiusi: l\'Oracolo parla senza guardare il tavolo','Dieci secondi per dare l\'indizio','Gli Esploratori decidono senza parlarsi','Decide un solo Esploratore: gli altri tacciono',
+ 'Turno libero: nessuna sfida','Turno libero: nessuna sfida','Turno libero: nessuna sfida'];
+function drawChallenge(){
+  const g=G();if(!g)return;
+  if(!store.settings.chal){g.ch=null;return}
+  const last=g.chLast||(g.chLast=[]),prev=g.ch;let i,n=0;
+  do{i=Math.random()*CHAL.length|0}while(++n<60&&(last.includes(i)||CHAL[i]===prev));
+  last.push(i);if(last.length>10)last.shift();
+  g.ch=CHAL[i].replace('{L}',pick('ABCDFGLMPRST'.split('')));
+}
 function newGame(){
-  const s=store.settings,custom=parseCustom(store.custom),useC=custom.length>0,pool=buildPool(s.packs,useC?custom:null);
-  if(pool.length<25){toast('Servono almeno 25 parole: attiva un mazzo.');sfx.deny();return}
-  const key=s.packs+'|'+(useC?hash32(custom.join('|')):'');
+  const s=store.settings,N=SIZES[s.size]||25,three=s.teams===3,ts=three?['a','b','c']:['a','b'];
+  const split=!!s.split,custom=split?[]:parseCustom(store.custom),useC=custom.length>0;
+  let games;
+  if(split){games=splitGames(s.packs,N);if(!games){toast('Mazzo conteso: attiva almeno due mazzi.');sfx.deny();return}}
+  else{const pool=buildPool(s.packs,useC?custom:null);if(pool.length<N){toast('Servono almeno '+N+' parole: attiva un mazzo.');sfx.deny();return}games=gamesIn(pool.length,N)}
+  if(store.champ){store.series={a:0,b:0,c:0};store.tl=null;store.champ=null}
+  const key=[s.packs,s.size,split?1:0,useC?hash32(custom.join('|')):''].join('|');
   let ses=store.session;
-  if(!ses||ses.key!==key||ses.idx+1>=gamesIn(pool.length))ses={seed:Math.floor(Math.random()*(1<<20)),idx:0,key};else ses={seed:ses.seed,idx:ses.idx+1,key};
+  if(!ses||ses.key!==key||ses.idx+1>=games)ses={seed:Math.floor(Math.random()*65536),idx:0,key};else ses={seed:ses.seed,idx:ses.idx+1,key};
   store.session=ses;
-  const c={seed:ses.seed,idx:ses.idx,packs:s.packs,custom:useC?1:0,start:s.start},d=derive(c,custom);
-  store.game={code:encodeCode(c),words:d.words,roles:d.roles,start:d.start,turn:d.start,revealed:Array(25).fill(0),timer:s.timer|0,guessed:0,rd:1,log:[],winner:null,reason:null};
+  /* chi inizia: nel torneo si cambia a ogni partita */
+  let start=s.start|0;if(start===3&&!three)start=0;
+  const played=ts.reduce((n,t)=>n+(store.series[t]||0),0);
+  if(s.tour&&played>0&&ts.includes(store.tl))start=(ts.indexOf(store.tl)+1)%ts.length+1;
+  /* stelle in meno: a una squadra scelta oppure a chi è indietro nella serie */
+  let ha=s.hamt|0,ht=0;
+  if(ha){
+    if(s.hwho)ht=s.hwho===3&&!three?0:s.hwho;
+    else{const w=ts.map(t=>store.series[t]||0),lo=Math.min(...w),low=ts.filter((t,i)=>w[i]===lo);if(low.length===1)ht='abc'.indexOf(low[0])+1}
+  }
+  if(!ht)ha=0;
+  const c={seed:ses.seed,idx:ses.idx,packs:s.packs,custom:useC?1:0,start,size:s.size|0,teams:three?3:2,holes:s.holes===3?3:1,nova:s.nova?1:0,split:split?1:0,ht,ha},d=derive(c,custom);
+  store.game={code:encodeCode(c),cfg:{size:c.size,teams:c.teams,holes:c.holes,nova:c.nova,split:c.split,ht,ha},words:d.words,roles:d.roles,nova:d.nova,start:d.start,turn:d.start,out:[],revealed:Array(N).fill(0),
+    timer:s.timer|0,guessed:0,rd:1,log:[],winner:null,reason:null,loser:null,bonus:null,ch:null,chLast:[]};
+  store.tl=d.start;drawChallenge();
   hist=[];save();enterGame(true);
 }
 function enterGame(fresh){
   clearLater();stopCelebrate();closeModal();$('#end').classList.remove('show');$('#map').classList.remove('show');setScreen('game');
   sel=-1;busy=false;
   buildBoard(fresh);$('#bCode').textContent='Codice '+G().code;syncHud();
-  if(fresh){busy=true;syncHud();for(let i=0;i<25;i++)sfx.deal(i);later(()=>{cards.forEach(c=>c.classList.remove('deal'));mapGate(true)},1500)}
+  if(fresh){busy=true;syncHud();for(let i=0;i<G().words.length;i++)sfx.deal(i);later(()=>{cards.forEach(c=>c.classList.remove('deal'));mapGate(true)},1500)}
   else resetTimer();
 }
 function buildBoard(anim){
-  const g=G(),b=$('#board');b.innerHTML='';cards=[];
+  const g=G(),b=$('#board'),cols=COLS[g.cfg.size]||5;b.innerHTML='';cards=[];b.style.setProperty('--cols',cols);
   g.words.forEach((w,i)=>{
     const c=el('button','card');c.type='button';c.dataset.i=i;
     c.style.setProperty('--len',Math.max(...w.split(' ').map(x=>x.length)));c.style.setProperty('--full',w.length);
-    c.innerHTML='<span class="inner"><span class="face front"><span class="word w2" aria-hidden="true"></span><span class="word w1"></span><span class="hint">Tocca per confermare</span></span><span class="face back"><span class="word w2" aria-hidden="true"></span><span class="glyph"></span><span class="word w1"></span></span></span>';
+    c.innerHTML='<span class="inner"><span class="face front"><span class="word w2" aria-hidden="true"></span><span class="word w1"></span><span class="hint">Tocca per confermare</span></span><span class="face back"><span class="word w2" aria-hidden="true"></span><span class="glyph"></span><span class="word w1"></span><i class="novab"><svg viewBox="0 0 100 100"><use href="#g-nova"/></svg></i></span></span>';
     $$('.word',c).forEach(x=>x.textContent=w);
-    if(anim){c.classList.add('deal');c.style.setProperty('--d',(i%5)+Math.floor(i/5))}
+    if(anim){c.classList.add('deal');c.style.setProperty('--d',(i%cols)+Math.floor(i/cols))}
     b.appendChild(c);cards.push(c);
     if(g.revealed[i])paint(c,i,false);else if(g.winner)paint(c,i,true);else c.setAttribute('aria-label',w);
   });
 }
 function paint(c,i,ghost){
-  const g=G(),role=g.roles[i];c.classList.add('revealed','r-'+role);if(ghost)c.classList.add('ghost');
+  const g=G(),role=g.roles[i],nv=isNova(i);c.classList.add('revealed','r-'+role);if(ghost)c.classList.add('ghost');if(nv)c.classList.add('nova');
   $('.glyph',c).innerHTML=role==='x'?'<i class="disk"></i>':`<svg viewBox="0 0 100 100"><use href="#g-${GL[role]}"/></svg>`;
-  c.setAttribute('aria-label',g.words[i]+': '+RN[role]);
+  c.setAttribute('aria-label',g.words[i]+': '+RN[role]+(nv?', Supernova':''));
 }
 function syncSel(){cards.forEach((c,i)=>c.classList.toggle('sel',i===sel))}
 function syncHud(){
   const g=G();if(!g)return;
+  const ts=TS(),three=ts.length===3;
   document.body.dataset.turn=g.winner||g.turn;
   document.body.classList.toggle('guessing',!g.winner);
-  for(const t of['a','b']){
-    const U=t.toUpperCase(),rem=remaining(t),tot=totalOf(t),c=$('#cnt'+U);
+  $('.hud').classList.toggle('three',three);$('#teamC').hidden=!three;
+  for(const t of ts){
+    const U=t.toUpperCase(),rem=remaining(t),tot=totalOf(t),c=$('#cnt'+U),out=g.out.includes(t),box=$('#team'+U);
     if(c.textContent!==String(rem)){c.textContent=rem;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
     const p=$('#pips'+U);p.innerHTML='';for(let k=0;k<tot;k++)p.appendChild(el('i','pip'+(k<tot-rem?' on':'')));
-    $('#team'+U).classList.toggle('active',!g.winner&&g.turn===t);
+    box.classList.toggle('active',!g.winner&&g.turn===t);box.classList.toggle('outed',out);
+    $('.tsub',box).textContent=out?'fuori gioco':'stelle da trovare';
   }
   $('#turnTxt').textContent=g.winner?T[g.winner].vince:'Turno '+T[g.turn].del;
-  $('#turnInfo').textContent=g.winner?'Partita finita':g.guessed?'Parole svelate in questo turno: '+g.guessed:'Indizio a voce, poi toccate una parola';
+  const ch=$('#chal'),showCh=!!g.ch&&!!store.settings.chal&&!g.winner;ch.hidden=!showCh;ch.textContent=showCh?'Sfida: '+g.ch:'';
+  /* con una sfida in vista la riga di aiuto lascia il posto alla sfida */
+  $('#turnInfo').textContent=g.winner?'Partita finita':(g.guessed?'Parole svelate in questo turno: '+g.guessed:showCh?'':'Indizio a voce, poi toccate una parola')+(g.bonus===g.turn?(g.guessed||!showCh?' · ':'')+'Supernova: poi un turno in più':'');
   $('#bPass').hidden=!!g.winner;$('#bPass').disabled=busy;
   $('#bAgain').hidden=!g.winner;
   $('#bUndo').disabled=!hist.length||busy;
@@ -846,16 +1129,16 @@ function reveal(i){
   const g=G(),role=g.roles[i],team=g.turn,c=cards[i];
   snap();busy=true;sel=-1;syncSel();syncHud();resetTilt(c);
   c.classList.add('charging');sfx.charge();
-  later(()=>{c.classList.remove('charging');g.revealed[i]=team==='a'?1:2;g.guessed++;g.log.push({t:'g',rd:g.rd,team,w:g.words[i],r:role});c.classList.add('flipping');paint(c,i,false);sfx.flip()},560);
+  later(()=>{c.classList.remove('charging');g.revealed[i]='abc'.indexOf(team)+1;g.guessed++;g.log.push({t:'g',rd:g.rd,team,w:g.words[i],r:role,nv:isNova(i)?1:0});c.classList.add('flipping');paint(c,i,false);sfx.flip()},560);
   later(()=>{
     const r=c.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,ring=el('i','ring r'+role);c.appendChild(ring);setTimeout(()=>ring.remove(),900);
     if(role==='x'){sfx.hole();blackHole(c,x,y)}
     else if(role==='n'){sfx.rock();burst(x,y,ROCK,28,{sp:280,life:.8,g:800,size:8});jolt()}
-    else if(role===team){sfx.good();burst(x,y,T[role].cols,80,{sp:560,life:1.15,g:380,size:9,stars:true})}
+    else if(role===team){sfx.good();burst(x,y,T[role].cols,80,{sp:560,life:1.15,g:380,size:9,stars:true});if(isNova(i))burst(x,y,['#ffffff','#fff3c4',...T[role].cols],120,{sp:820,life:1.5,g:120,size:10,stars:true})}
     else{sfx.enemy();burst(x,y,T[role].cols,44,{sp:400,life:.9,g:520,size:7,stars:true});jolt()}
     syncHud();
   },940);
-  later(()=>{c.classList.remove('flipping');resolve(role,team)},role==='x'?2900:1750);
+  later(()=>{c.classList.remove('flipping');resolve(role,team,i)},role==='x'?2900:1750);
 }
 function jolt(){const b=$('#board');b.classList.remove('jolt');void b.offsetWidth;b.classList.add('jolt')}
 function blackHole(c,x,y){
@@ -866,38 +1149,54 @@ function blackHole(c,x,y){
   for(let i=0;i<130;i++){const an=Math.random()*6.283,d=160+Math.random()*far;addP({t:'dot',sx:x+Math.cos(an)*d,sy:y+Math.sin(an)*d,tx:x,ty:y,x:0,y:0,life:.7+Math.random()*.8,delay:Math.random()*.7,age:0,size:3+Math.random()*5,c:pick(HOLE),rot:0,vr:0,fade:false})}
   later(()=>{cards.forEach(k=>k.classList.remove('sucked'));c.classList.remove('singular');b.classList.remove('quake');burst(x,y,HOLE,100,{sp:760,life:1.2,g:0,size:8,stars:true})},1500);
 }
-function resolve(role,team){
-  const g=G(),other=team==='a'?'b':'a';
-  if(role==='x')return finish(other,'hole');
-  if(remaining('a')===0)return finish('a','all');
-  if(remaining('b')===0)return finish('b','all');
-  if(role===team){save();busy=false;syncHud()}else endTurn(role==='n'?'rock':'enemy');
+function resolve(role,team,i){
+  const g=G(),ts=TS();
+  if(role==='x'){
+    if(ts.length===2)return finish(ts.find(t=>t!==team),'hole',team);
+    /* con tre squadre chi tocca il Buco Nero esce e le altre continuano */
+    g.out.push(team);g.log.push({t:'o',rd:g.rd,team});
+    const alive=ts.filter(t=>!g.out.includes(t));
+    if(alive.length===1)return finish(alive[0],'last',team);
+    return endTurn('out',team);
+  }
+  for(const t of ts)if(!g.out.includes(t)&&remaining(t)===0)return finish(t,'all');
+  if(role!==team)return endTurn(role==='n'?'rock':'enemy');
+  if(g.nova&&g.nova[team]===i){
+    g.bonus=team;save();syncHud();sfx.nova();banner('SUPERNOVA!',T[team].cap+' giocherà un turno in più',team,1700);
+    later(()=>{busy=false;syncHud()},1100);return;
+  }
+  save();busy=false;syncHud();
 }
-function endTurn(why){
-  const g=G();g.turn=g.turn==='a'?'b':'a';g.guessed=0;g.rd++;save();
+function endTurn(why,who){
+  const g=G(),prev=g.turn,extra=g.bonus===prev&&why!=='out';
+  g.bonus=null;if(!extra)g.turn=nextTeam(prev);
+  g.guessed=0;g.rd++;drawChallenge();save();
   sel=-1;syncSel();busy=true;syncHud();
-  const sub={rock:'Asteroide! Il turno finisce',enemy:'Stella avversaria! Il turno finisce',pass:'Turno passato'}[why]||'';
-  sfx.turn();banner(T[g.turn].turno,sub,g.turn,1700);
+  const sub=(why==='out'?T[who].cap+' '+T[who].ing+' dal Buco Nero: fuori gioco!':{rock:'Asteroide! Il turno finisce',enemy:'Stella avversaria! Il turno finisce',pass:'Turno passato'}[why]||'')+(extra?' · Supernova: turno in più!':'');
+  sfx.turn();banner(T[g.turn].turno,sub,g.turn,extra||why==='out'?2300:1700);
   later(()=>{busy=false;syncHud();resetTimer()},1000);
 }
 function passTurn(){
   const g=G();if(!g||busy||g.winner)return;
   snap();g.log.push({t:'p',rd:g.rd,team:g.turn});endTurn('pass');
 }
-function finish(winner,reason){
-  const g=G();g.winner=winner;g.reason=reason;store.series[winner]++;save();busy=true;syncHud();
+function finish(winner,reason,loser){
+  const g=G();g.winner=winner;g.reason=reason;g.loser=loser||null;g.bonus=null;store.series[winner]=(store.series[winner]||0)+1;save();busy=true;syncHud();
   cards.forEach((c,i)=>{if(!g.revealed[i])later(()=>{c.classList.add('flipping');paint(c,i,true);later(()=>c.classList.remove('flipping'),900)},40*i)});
   later(showEnd,1100);
 }
+const seriesHtml=()=>TS().map(t=>`${T[t].name} <b class="${t}">${store.series[t]||0}</b>`).join(' · ');
 function showEnd(){
-  const g=G(),w=g.winner,l=w==='a'?'b':'a',e=$('#end');
+  const g=G(),w=g.winner,l=g.loser,e=$('#end'),tour=store.settings.tour|0,champ=tour>0&&(store.series[w]||0)>=tour;
+  if(champ){store.champ=w;save()}
   e.dataset.team=w;$('#endUse').setAttribute('href','#g-'+GL[w]);$('#endTitle').textContent=T[w].vince;
-  $('#endWhy').textContent=g.reason==='hole'?`${T[l].cap} ${T[l].ing} dal Buco Nero!`:`${T[w].cap} ha ritrovato tutte le sue stelle.`;
-  $('#endSeries').innerHTML=`Serie · Sole <b class="a">${store.series.a}</b> – <b class="b">${store.series.b}</b> Luna`;
+  $('#endWhy').textContent=g.reason==='hole'&&l?`${T[l].cap} ${T[l].ing} dal Buco Nero!`:g.reason==='last'?`${T[w].cap} resta da ${T[w].solo} in gioco: le altre squadre sono finite nel Buco Nero.`:`${T[w].cap} ha ritrovato tutte le sue stelle.`;
+  $('#endSeries').innerHTML=(champ?`<b class="${w}">${T[w].cap}</b> vince il torneo! · `:tour?`Torneo, primo a ${tour} · `:'Serie · ')+seriesHtml();
+  $('#eAgain').textContent=champ?'Nuovo torneo':tour?'Prossima partita':'Rivincita';
   e.classList.add('show');sfx.win();celebrate(w);busy=false;syncHud();
 }
 function undo(){
-  if(busy||!hist.length)return;const o=JSON.parse(hist.pop());store.game=o.g;store.series=o.s;save();
+  if(busy||!hist.length)return;const o=JSON.parse(hist.pop());store.game=o.g;store.series=o.s;store.champ=null;save();
   clearLater();stopCelebrate();$('#end').classList.remove('show');sel=-1;buildBoard(false);syncHud();resetTimer();toast('Ultima mossa annullata.');sfx.tap();
 }
 
@@ -915,24 +1214,28 @@ setInterval(()=>{
 let mapOnClose=null;
 function announceStart(){
   const g=G();if(!g||document.body.dataset.screen!=='game')return;
-  busy=true;sfx.turn();banner(T[g.start].inizia,'9 stelle da trovare · '+T[g.start==='a'?'b':'a'].art+' ne cerca 8',g.start,2000);
+  const oth=TS().filter(t=>t!==g.start);
+  busy=true;sfx.turn();banner(T[g.start].inizia,totalOf(g.start)+' stelle da trovare · '+(oth.length===1?T[oth[0]].art+' ne cerca '+totalOf(oth[0]):oth.map(t=>T[t].name+' '+totalOf(t)).join(' · ')),g.start,2000);
   later(()=>{busy=false;syncHud();resetTimer()},1100);
 }
 function mapGate(first){
   let opened=false;const after=()=>{if(first)announceStart()},qr=qrBlock();
   const sh=openModal(`<h2>Mappa Celeste</h2>
 <p class="lead">${first?'Le parole sono sul tavolo. Ora tocca agli <b>Oracoli</b>!':'Solo per gli <b>Oracoli</b>!'}</p>
-${qr?qr+'<p>Oppure guardatela qui sul portatile mentre gli altri si voltano.</p>':'<p>Tutti gli altri si voltino o chiudano gli occhi. La mappa mostra quali parole nascondono le stelle del Sole, quelle della Luna, gli asteroidi e il Buco Nero.</p>'}
+${qr?qr+'<p>Oppure guardatela qui sul portatile mentre gli altri si voltano.</p>':'<p>Tutti gli altri si voltino o chiudano gli occhi. La mappa mostra quali parole nascondono le stelle di ogni squadra, gli asteroidi e il Buco Nero.</p>'}
 ${qr?'':'<p><b>Consiglio:</b> fotografatela con il telefono, così non servirà riaprirla durante la partita.</p>'}
 <div class="mrow"><button class="btn ${qr?'':'primary big '}hold" id="holdBtn"><span>Tieni premuto per svelare</span></button><button class="btn${qr&&first?' primary big':''}" data-close>${first?(qr?'Iniziamo!':'Salta'):'Chiudi'}</button></div>`,{onClose:()=>{if(!opened)after()}});
-  holdButton($('#holdBtn',sh),()=>{opened=true;closeModal();const g=G();showMap({roles:g.roles,words:g.words,start:g.start,revealed:g.revealed},{onClose:after})});
+  holdButton($('#holdBtn',sh),()=>{opened=true;closeModal();const g=G();showMap({roles:g.roles,words:g.words,start:g.start,nova:g.nova,revealed:g.revealed},{onClose:after})});
 }
 function showMap(d,o={}){
-  const m=$('#map'),fr=$('#mapGrid'),other=d.start==='a'?'b':'a';mapOnClose=o.onClose||null;m.dataset.comp=o.companion?'1':'';
-  const mk=o.companion?loadMarks(d.code):null;fr.dataset.start=d.start;fr.innerHTML='<i class="lamp t"></i><i class="lamp r"></i><i class="lamp bm"></i><i class="lamp l"></i>';
-  d.roles.forEach((r,i)=>{const c=el('div','mcell '+r+((d.revealed&&d.revealed[i])||(mk&&mk[i])?' found':''),`<svg class="mg" viewBox="0 0 100 100"><use href="#g-${GL[r]}"/></svg><span></span>`);
-    $('span',c).textContent=d.words?d.words[i]:'';c.title=RN[r];if(o.companion)c.onclick=()=>{mk[i]=c.classList.toggle('found')?1:0;saveMarks(d.code,mk)};fr.appendChild(c)});
-  $('#mapStart').innerHTML=`Inizia <b class="${d.start}">${T[d.start].art}</b> con 9 stelle · <b class="${other}">${T[other].art}</b> ne ha 8`;
+  const m=$('#map'),fr=$('#mapGrid'),n=d.roles.length,cols=Math.round(Math.sqrt(n)),cnt={};d.roles.forEach(r=>cnt[r]=(cnt[r]||0)+1);
+  const ts=['a','b','c'].filter(t=>cnt[t]),nv=d.nova?Object.keys(d.nova).map(t=>d.nova[t]):[];
+  mapOnClose=o.onClose||null;m.dataset.comp=o.companion?'1':'';
+  const mk=o.companion?loadMarks(d.code,n):null;fr.dataset.start=d.start;fr.dataset.cols=cols;fr.style.setProperty('--cols',cols);fr.innerHTML='<i class="lamp t"></i><i class="lamp r"></i><i class="lamp bm"></i><i class="lamp l"></i>';
+  d.roles.forEach((r,i)=>{const isN=nv.includes(i),c=el('div','mcell '+r+(isN?' nova':'')+((d.revealed&&d.revealed[i])||(mk&&mk[i])?' found':''),`<svg class="mg" viewBox="0 0 100 100"><use href="#g-${GL[r]}"/></svg>${isN?'<svg class="mn" viewBox="0 0 100 100"><use href="#g-nova"/></svg>':''}<span></span>`);
+    $('span',c).textContent=d.words?d.words[i]:'';c.title=RN[r]+(isN?' · Supernova':'');if(o.companion)c.onclick=()=>{mk[i]=c.classList.toggle('found')?1:0;saveMarks(d.code,mk)};fr.appendChild(c)});
+  $('#mapStart').innerHTML=`Inizia <b class="${d.start}">${T[d.start].art}</b> con ${cnt[d.start]} stelle`+ts.filter(t=>t!==d.start).map(t=>` · <b class="${t}">${T[t].art}</b> ne ha ${cnt[t]}`).join('');
+  $('#mapLegend').innerHTML=ts.map(t=>`<span><i class="${t}"></i>Stelle ${T[t].del}</span>`).join('')+`<span><i class="n"></i>Asteroidi (${cnt.n||0})</span><span><i class="x"></i>${cnt.x>1?'Buchi Neri':'Buco Nero'} (${cnt.x||0})</span>`+(nv.length?'<span><svg class="lg" viewBox="0 0 100 100"><use href="#g-nova"/></svg>Supernova: un turno in più</span>':'');
   $('#mapTip').textContent=o.companion?`Codice ${d.code}. Tocca una casella per segnare le parole già svelate.${d.words?'':d.old?' La copia online del gioco è di una versione diversa da quella sul portatile: qui vedi solo le posizioni.':' Questa partita usa parole personalizzate: qui vedi solo le posizioni.'}`:'Fotografatela con il telefono, poi nascondetela prima che gli altri si voltino!';
   $('#mapClose').textContent=o.companion?'Esci':'Nascondi la mappa';m.classList.add('show');
 }
@@ -940,7 +1243,7 @@ function closeMap(){const m=$('#map');if(!m.classList.contains('show'))return;m.
 function oraclePrompt(){
   const sh=openModal(`<h2>Sono un Oracolo</h2>
 <p class="lead">Hai aperto questo stesso file su un secondo dispositivo? Scrivi il <b>codice partita</b> che compare in basso a destra sul tavolo di gioco per vedere la Mappa Celeste.</p>
-<form id="codeForm" class="mrow"><input id="codeIn" class="codein" placeholder="ABCD-EFG" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Codice partita"><button class="btn primary" type="submit">Apri la mappa</button></form>
+<form id="codeForm" class="mrow"><input id="codeIn" class="codein" placeholder="ABC-DEF-GHJ" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Codice partita"><button class="btn primary" type="submit">Apri la mappa</button></form>
 <p id="codeErr" class="warn" style="text-align:center"></p>
 <div class="mrow"><button type="button" class="btn" data-close>Annulla</button></div>`);
   $('#codeIn',sh).focus();
@@ -953,7 +1256,7 @@ function showLog(){
   if(!g.log.length)h+='<p class="lead">Ancora nessuna mossa.</p>';
   else{const rounds=new Map();g.log.forEach(e=>{if(!rounds.has(e.rd))rounds.set(e.rd,[]);rounds.get(e.rd).push(e)});h+='<ol class="log">';
     for(const es of rounds.values()){const t=es[0].team;
-      h+=`<li class="${t}"><span class="lt">${T[t].name}</span><span class="lgs">${es.filter(e=>e.t==='g').map(e=>`<i class="g ${e.r===t?'ok':e.r}">${esc(e.w)}</i>`).join('')}${es.some(e=>e.t==='p')?'<i class="g p">passa</i>':''}</span></li>`}
+      h+=`<li class="${t}"><span class="lt">${T[t].name}</span><span class="lgs">${es.filter(e=>e.t==='g').map(e=>`<i class="g ${e.r===t?'ok':e.r}">${esc(e.w)}${e.nv?' ★':''}</i>`).join('')}${es.some(e=>e.t==='p')?'<i class="g p">passa</i>':''}${es.some(e=>e.t==='o')?'<i class="g x">fuori gioco</i>':''}</span></li>`}
     h+='</ol><p style="font-size:13px;color:var(--dim)">Verde: stella della propria squadra. Grigio: asteroide. Colore avversario: stella regalata.</p>'}
   openModal(h+'<div class="mrow"><button class="btn" data-close>Chiudi</button></div>');
 }
@@ -968,11 +1271,12 @@ $('#bNew').onclick=wantNew;$('#bAgain').onclick=newGame;$('#eAgain').onclick=new
 $('#bResume').onclick=()=>{if(G())enterGame(false)};
 $('#bRules').onclick=$('#bRules2').onclick=()=>openModal(RULES);
 $('#bOracle').onclick=oraclePrompt;
-$('#serReset').onclick=()=>{store.series={a:0,b:0};save();renderHome()};
+$('#serReset').onclick=()=>{store.series={a:0,b:0,c:0};store.tl=null;store.champ=null;save();renderHome()};
+$('#chal').onclick=()=>{const g=G();if(!g||busy||g.winner)return;drawChallenge();save();syncHud();sfx.tap();toast('Sfida cambiata')};
 $('#custom').addEventListener('input',e=>{store.custom=e.target.value;save();poolInfo()});
 $('#webUrl').addEventListener('input',e=>{store.settings.url=e.target.value.trim();save();urlInfo()});
 $$('.seg').forEach(seg=>seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;store.settings[seg.dataset.key]=+b.dataset.v;save();sfx.tap();renderHome()}));
-$$('.tog input').forEach(i=>i.addEventListener('change',()=>{store.settings[i.dataset.key]=i.checked;save();if(i.dataset.key==='sound'&&i.checked)sfx.sel();if(i.dataset.key==='dual')applyDual()}));
+$$('.tog input').forEach(i=>i.addEventListener('change',()=>{store.settings[i.dataset.key]=i.checked;save();if(i.dataset.key==='sound'&&i.checked)sfx.sel();if(i.dataset.key==='dual')applyDual();if(i.dataset.key==='split')poolInfo()}));
 $('#bPass').onclick=passTurn;$('#bUndo').onclick=undo;$('#bLog').onclick=showLog;$('#bSound').onclick=toggleSound;$('#bFull').onclick=fullscreen;
 $('#bMap').onclick=()=>{if(!busy)mapGate(false)};
 $('#bMenu').onclick=()=>{if(!busy)goHome()};
